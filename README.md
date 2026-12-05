@@ -1,0 +1,78 @@
+# Likememe public docs
+
+Reference for the **Likememe** launchpad on Solana: how its coins trade, how to read its
+trades, and how buyers claim their locked tokens. It is written for indexers (DEX screeners,
+explorers, analytics), trading bots and wallets.
+
+Website: https://likememe.fun · X: https://x.com/likelamm
+
+> **Bought a coin with a bot or another app?** 90% of every buy is locked and released
+> over time. To claim it, open **https://likememe.fun/claim** and connect the wallet that
+> made the buy. See [Claiming locked tokens](docs/LOCKS_AND_CLAIMS.md).
+
+## Addresses (Solana mainnet)
+
+| What | Address |
+| --- | --- |
+| Program | `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like` |
+| Anchor IDL account (on chain) | `7VyexTTwC6n4smSudNgZFwobmiVLHxhN1CcGDZuFxHyW` |
+| Global config `["config"]` | `XAsGFEzujB3HyHTGufr7rwdcYhmGM4ZB1vtGEHywAU8` |
+| Platform params `["params"]` | `GARE6qbv46kF5P5nSftK8UB66x2hLi2X1aT7Rzz8ZqNi` |
+| Fee recipient | `8iZuCijvXoRmxvxNJxUuvs6Do9kgbBfmaojrkhjiW2p3` |
+| Graduation venue | Raydium CPMM `CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C` |
+
+The program's IDL is published on chain (Solana Explorer shows it under "Program IDL") and
+is in this repository: [idl/like_token_platform.json](idl/like_token_platform.json).
+
+## In short
+
+- Every coin is a **Token-2022** mint with 6 decimals and a fixed supply of
+  **1,000,000,000**. The mint authority is revoked at creation and there is no freeze
+  authority. Name, symbol and URI live on the mint itself (TokenMetadata extension).
+- **793,100,000** tokens are sold on a bonding curve; **206,900,000** are kept for the
+  Raydium pool.
+- The curve is a constant product (`x · y = k`, like Uniswap V2) on virtual reserves.
+  Every coin starts with **30 SOL** and **1,073,000,000 tokens** of virtual reserves: a
+  price of about 0.000000028 SOL per token, a market cap of about 28 SOL.
+- A trade costs **1.5%** of its SOL: 1% to the platform, 0.5% to the coin's creator.
+  Creating a coin costs 0.08 SOL.
+- One buy can spend at most **1 SOL**. This applies to everyone, the creator included.
+- Each buy sends **10%** of the tokens to the buyer's wallet at once and **locks 90%**.
+  One seventh of the locked part opens 3 days after the buy, then one more each day
+  (all of it after 9 days).
+- When the curve holds **85 SOL**, the coin graduates: trading on the curve stops and the
+  coin moves to a **Raydium CPMM** pool whose liquidity is locked permanently.
+  Locks keep running and stay claimable after graduation.
+
+## Documents
+
+| Document | For |
+| --- | --- |
+| [Locks and claiming](docs/LOCKS_AND_CLAIMS.md) | The 10% / 90% rule, the unlock schedule, and how to claim |
+| [Bonding curve](docs/BONDING_CURVE.md) | Supply, reserves, buy and sell formulas, fees, limits, graduation |
+| [Program reference](docs/PROGRAM.md) | Addresses and seeds, account state with real examples, instructions, discriminators, errors |
+| [Events](docs/EVENTS.md) | Event layouts, discriminators, and how to get price and volume from them |
+
+## Examples
+
+[examples/](examples/) has two small Node.js scripts (Node 18+):
+
+```bash
+cd examples
+npm install
+node claim-locks.mjs --owner <WALLET>          # list a wallet's locks and what is claimable
+node claim-locks.mjs --keypair ./id.json       # claim everything unlocked
+node decode-events.mjs <TRANSACTION_SIGNATURE> # print the program's events in a transaction
+```
+
+## Security
+
+Report a vulnerability through https://likememe.fun/docs/security
+(also https://likememe.fun/.well-known/security.txt).
+
+Likememe never asks for a private key or a seed phrase. Nobody from the team will
+contact you to "help you claim".
+
+## License
+
+The documents and examples in this repository are released under the [MIT License](LICENSE).

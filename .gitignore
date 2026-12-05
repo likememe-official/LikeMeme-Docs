@@ -1,0 +1,6 @@
+node_modules/
+# Never commit a wallet key: the examples read one from a local file.
+examples/*.json
+!examples/package.json
+*.keypair.json
+id.json

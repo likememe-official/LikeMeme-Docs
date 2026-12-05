@@ -1,0 +1,17 @@
+{
+  "name": "likememe-examples",
+  "private": true,
+  "type": "module",
+  "description": "Small scripts for the Likememe program: claim your locked tokens, decode events.",
+  "scripts": {
+    "claim": "node claim-locks.mjs",
+    "events": "node decode-events.mjs"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
