@@ -213,7 +213,11 @@ them. The `uri` points to a JSON file with the name, symbol, description and ima
 ## Instructions
 
 Instruction data is the 8-byte discriminator `sha256("global:<name>")[0..8]` followed by the
-arguments in Borsh. Accounts, in order, are in the IDL.
+arguments in Borsh. Each instruction has its own page with the full account list (order,
+addresses, writable and signer), the data layout, the costs, measured compute units and
+code: [`create`](instructions/CREATE.md), [`buy`](instructions/BUY.md),
+[`sell`](instructions/SELL.md), [`claim_unlocked`](instructions/CLAIM_UNLOCKED.md).
+Calling them from another program: [CPI](CPI.md).
 
 ### `create(token_index, name, symbol, uri, twitter, telegram, website)`
 

@@ -50,20 +50,42 @@ is in this repository: [idl/like_token_platform.json](idl/like_token_platform.js
 | --- | --- |
 | [Locks and claiming](docs/LOCKS_AND_CLAIMS.md) | The 10% / 90% rule, the unlock schedule, and how to claim |
 | [Bonding curve](docs/BONDING_CURVE.md) | Supply, reserves, buy and sell formulas, fees, limits, graduation |
+| [Fees](docs/FEES.md) | Every fee, who receives it, the creator's share before and after graduation, rent costs |
+| [Graduation](docs/GRADUATION.md) | When a coin graduates, what moves to Raydium, how to find the pool |
 | [Program reference](docs/PROGRAM.md) | Addresses and seeds, account state with real examples, instructions, discriminators, errors |
 | [Events](docs/EVENTS.md) | Event layouts, discriminators, and how to get price and volume from them |
+| [CPI](docs/CPI.md) | Calling `buy`, `sell` and `claim_unlocked` from another program, in Rust |
+| [FAQ](docs/FAQ.md) | Common questions, compute unit limits, priority fees, errors |
+
+Instructions, one page each (accounts, data, costs, compute units, code):
+
+| Instruction | What it does |
+| --- | --- |
+| [`create`](docs/instructions/CREATE.md) | Creates a coin, its bonding curve and vaults; the first buy can follow in the same transaction |
+| [`buy`](docs/instructions/BUY.md) | Buys with SOL: 10% of the tokens now, 90% locked |
+| [`sell`](docs/instructions/SELL.md) | Sells tokens back to the curve for SOL |
+| [`claim_unlocked`](docs/instructions/CLAIM_UNLOCKED.md) | Releases the opened parts of a lock |
+| [Collect creator fees](docs/instructions/COLLECT_CREATOR_FEE.md) | After graduation: the creator's half of the Raydium liquidity fees, with the Fee Key |
+
+The IDL is in [idl/](idl/) as JSON and as a TypeScript type for Anchor clients.
 
 ## Examples
 
-[examples/](examples/) has two small Node.js scripts (Node 18+):
+[examples/](examples/) has three small Node.js scripts (Node 18+):
 
 ```bash
 cd examples
 npm install
+node trade.mjs quote <MINT> --buy 0.5          # price, market cap, progress, and what 0.5 SOL buys
+node trade.mjs buy <MINT> 0.5 --owner <WALLET> # simulate a buy (use --keypair ./id.json to send)
+node trade.mjs sell <MINT> all --owner <WALLET># simulate selling every free token
 node claim-locks.mjs --owner <WALLET>          # list a wallet's locks and what is claimable
 node claim-locks.mjs --keypair ./id.json       # claim everything unlocked
 node decode-events.mjs <TRANSACTION_SIGNATURE> # print the program's events in a transaction
 ```
+
+With `--owner` the scripts only read and simulate; nothing is sent. With `--keypair` they
+sign and send. The key file is read locally and never leaves your machine.
 
 ## Security
 

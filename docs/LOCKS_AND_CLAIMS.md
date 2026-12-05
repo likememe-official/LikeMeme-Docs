@@ -118,7 +118,8 @@ be an index with **no live lock** for that wallet on that coin, or the buy fails
 - Do **not** use `LockCounter.count`: it counts open locks and goes down when one is fully
   claimed, so it can point at an index that is still in use.
 - Do: derive the lock PDAs for indexes 0, 1, 2 … (128 is more than enough), fetch them with
-  `getMultipleAccountsInfo`, and use the first index whose account does not exist.
+  `getMultipleAccountsInfo` (at most 100 addresses per call), and use the first index whose
+  account does not exist. [examples/trade.mjs](../examples/trade.mjs) does exactly this.
 - A wallet can have at most **100 open locks per coin** (`TooManyLocks`). Claiming the
   fully opened ones closes them and frees their indexes.
 - Remember that the buy's `min_tokens_out` covers the whole amount, and only 10% of it
