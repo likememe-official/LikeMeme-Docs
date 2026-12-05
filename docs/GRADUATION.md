@@ -25,18 +25,21 @@ the buyer pays only for those ([details](BONDING_CURVE.md#how-a-buy-is-priced)).
 
 ## 2. The liquidity moves to Raydium
 
-Likememe then moves the coin to Raydium, normally within seconds:
+Likememe's off-chain service creates the Raydium pool, normally within seconds of
+graduation. Only the platform can start this step; the program does not open the pool by
+itself.
 
-1. The program releases the curve's SOL and the reserve vault's 206,900,000 tokens for the
-   pool, **burns the tokens the curve did not sell**, sets `migrated = true` and closes the
-   `BondingCurve` account. The program emits `MigrationWithdrawEvent` (layout in the IDL).
+1. The program releases the curve's SOL and the reserve vault's 206,900,000 tokens to
+   Likememe's off-chain service, **burns the tokens the curve did not sell**, sets
+   `migrated = true` and closes the `BondingCurve` account. The program emits
+   `MigrationWithdrawEvent` (layout in the IDL).
 2. 0.6 SOL goes to the platform ([fees](FEES.md#graduation)); the rest, minus the cost of
    opening the pool, becomes the pool's SOL side.
-3. A Raydium CPMM pool (WSOL / coin, AmmConfig `D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2`,
-   0.25% fee) is opened **at the curve's last price**: the pool gets
-   `sol × virtual_token_reserves / virtual_sol_reserves` tokens. Reserved tokens beyond
-   that are burned, so the price does not jump at graduation.
-4. All the pool's LP tokens are locked with Raydium Burn & Earn
+3. The service opens a Raydium CPMM pool (WSOL / coin, AmmConfig
+   `D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2`, 0.25% fee) **at the curve's last price**:
+   the pool gets `sol × virtual_token_reserves / virtual_sol_reserves` tokens. Reserved
+   tokens beyond that are burned, so the price does not jump at graduation.
+4. The service locks all the pool's LP tokens with Raydium Burn & Earn
    (`LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE`) in two equal parts. The Fee Key NFT of one
    part goes to the coin's creator, the other to the platform ([fees after graduation](FEES.md#after-graduation-raydium)).
    Nobody can withdraw the liquidity.

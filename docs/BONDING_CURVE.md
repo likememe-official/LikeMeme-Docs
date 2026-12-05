@@ -123,7 +123,8 @@ all its tokens (`real_token_reserves == 0`). When it has, the coin graduates:
 - the tokens the curve did not sell are burned;
 - the coin's liquidity (the curve's SOL and the 206,900,000 reserved tokens) moves to a
   **Raydium CPMM** pool (`CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C`) and `migrated`
-  becomes `true`. The pool's liquidity is locked permanently with Raydium Burn & Earn, so
+  becomes `true`. Likememe's off-chain service creates the Raydium pool
+  ([details](GRADUATION.md#2-the-liquidity-moves-to-raydium)). The pool's liquidity is locked permanently with Raydium Burn & Earn, so
   nobody can pull it. Its fee rewards are shared: half to the coin's creator, half to the
   platform.
 

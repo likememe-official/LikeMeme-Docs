@@ -42,6 +42,7 @@ is in this repository: [idl/like_token_platform.json](idl/like_token_platform.js
   (all of it after 9 days).
 - When the curve holds **85 SOL**, the coin graduates: trading on the curve stops and the
   coin moves to a **Raydium CPMM** pool whose liquidity is locked permanently.
+  Likememe's off-chain service creates the Raydium pool.
   Locks keep running and stay claimable after graduation.
 
 ## Documents
