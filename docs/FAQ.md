@@ -1,5 +1,20 @@
 # FAQ
 
+## Availability
+
+**Where is Likememe not available?**
+In Algeria, Bangladesh, China, Cuba, Iran, Kuwait, Nepal, North Korea, Turkey (Türkiye), the
+United States (with Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, the Northern
+Mariana Islands and the U.S. Minor Outlying Islands) and Vietnam, and in the Crimea (with
+Sevastopol), Donetsk and Luhansk regions of Ukraine. It must not be used from there, through
+the website, the app, or a bot or script that calls the program. See
+[Where Likememe is available](AVAILABILITY.md).
+
+**Can I use a VPN?**
+Not to get around this restriction. Hiding where you are with a VPN, a proxy or any other
+tool breaks the Terms of Service and may break the laws of your country; you alone bear the
+consequences.
+
 ## Buying, selling, locks
 
 **I bought tokens but only got 10% of them. Where is the rest?**

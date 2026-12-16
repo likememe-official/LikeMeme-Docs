@@ -10,6 +10,12 @@ Website: https://likememe.fun · X: https://x.com/likelamm
 > over time. To claim it, open **https://likememe.fun/claim** and connect the wallet that
 > made the buy. See [Claiming locked tokens](docs/LOCKS_AND_CLAIMS.md).
 
+> **Not available everywhere.** Likememe is not offered in Algeria, Bangladesh, China, Cuba,
+> Iran, Kuwait, Nepal, North Korea, Turkey, the United States (with its territories) and
+> Vietnam, nor in the Crimea, Donetsk and Luhansk regions of Ukraine, including through bots
+> or scripts. Using a VPN to get around this is forbidden. See
+> [Where Likememe is available](docs/AVAILABILITY.md).
+
 ## Addresses (Solana mainnet)
 
 | What | Address |
@@ -57,6 +63,7 @@ is in this repository: [idl/like_token_platform.json](idl/like_token_platform.js
 | [Events](docs/EVENTS.md) | Event layouts, discriminators, and how to get price and volume from them |
 | [CPI](docs/CPI.md) | Calling `buy`, `sell` and `claim_unlocked` from another program, in Rust |
 | [FAQ](docs/FAQ.md) | Common questions, compute unit limits, priority fees, errors |
+| [Where Likememe is available](docs/AVAILABILITY.md) | Restricted countries and regions, and the no-VPN rule |
 
 Instructions, one page each (accounts, data, costs, compute units, code):
 
