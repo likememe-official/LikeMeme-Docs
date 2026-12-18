@@ -7,7 +7,7 @@ order given on each instruction's page:
 
 | Instruction | Data | Accounts |
 | --- | --- | --- |
-| [`buy`](instructions/BUY.md) | 32 bytes | 15, then the `["params"]` PDA |
+| [`buy`](instructions/BUY.md) | 32 bytes | 17, then the `["params"]` PDA |
 | [`sell`](instructions/SELL.md) | 24 bytes | 11 |
 | [`claim_unlocked`](instructions/CLAIM_UNLOCKED.md) | 56 bytes | 11, then the `["params"]` PDA |
 
@@ -35,8 +35,10 @@ const BUY: [u8; 8] = [102, 6, 61, 18, 1, 218, 235, 234];
 const SELL: [u8; 8] = [51, 230, 133, 164, 1, 127, 131, 173];
 
 // Writable flags, in the program's account order.
-const BUY_WRITABLE: [bool; 16] = [
-    true, true, false, true, false, true, true, true, true, true, true, // buyer … fee recipient
+const BUY_WRITABLE: [bool; 18] = [
+    true, true, false, true, false, true, true, // buyer … buyer token account
+    true, true, true, false, false, // lock base, escrow, escrow token account, event authority, Jupiter Lock
+    true, // fee recipient
     false, false, false, false, // Token-2022, Associated Token, System, Rent
     false, // remaining: the ["params"] PDA
 ];
@@ -55,7 +57,7 @@ fn metas(accounts: &[AccountInfo], writable: &[bool]) -> Vec<AccountMeta> {
 }
 
 /// Buy through Likememe from your program.
-/// `accounts`: the 15 accounts of `buy` in order, the `["params"]` PDA, then the
+/// `accounts`: the 17 accounts of `buy` in order, the `["params"]` PDA, then the
 /// Likememe program account. `signer_seeds`: the buyer PDA's seeds, or `&[]` when the
 /// buyer signed the transaction itself.
 pub fn likememe_buy<'a>(
@@ -70,7 +72,7 @@ pub fn likememe_buy<'a>(
     data.extend_from_slice(&sol_amount.to_le_bytes());
     data.extend_from_slice(&min_tokens_out.to_le_bytes());
     data.extend_from_slice(&lock_index.to_le_bytes());
-    let ix = Instruction { program_id: LIKEMEME, accounts: metas(&accounts[..16], &BUY_WRITABLE), data };
+    let ix = Instruction { program_id: LIKEMEME, accounts: metas(&accounts[..18], &BUY_WRITABLE), data };
     invoke_signed(&ix, accounts, signer_seeds)
 }
 
@@ -98,14 +100,14 @@ or load [idl/like_token_platform.json](../idl/like_token_platform.json) into its
 
 - The PDA must be an account of the **System program with no data**, holding enough SOL for
   `sol_amount` plus rent: `buy` moves the SOL with System transfers and the PDA pays for the
-  new lock (0.00179324 SOL), the lock counter (0.00106172 SOL, when it has no open lock on
-  this coin) and its token account (0.00151384 SOL, if missing).
-- The lock belongs to the PDA. Only the PDA can claim it, so your program must call
-  `claim_unlocked` later with `invoke_signed`, and the tokens arrive in the PDA's own
-  Token-2022 associated token account (an off-curve owner).
+  lock escrow and its token account (about 0.0019 SOL together) and its own token account
+  (if missing) ([costs](instructions/BUY.md#what-it-costs-the-buyer)).
+- The lock escrow belongs to the PDA, its creator and recipient. Only the PDA can claim it:
+  your program calls Jupiter Lock's `claim_v2` later with `invoke_signed`
+  ([accounts](LOCKS_AND_CLAIMS.md#option-3--build-the-claim-yourself)), and the tokens arrive
+  in the PDA's own Token-2022 associated token account (an off-curve owner).
 - Choose `lock_index` as described in
-  [Locks and claiming](LOCKS_AND_CLAIMS.md#for-bots-choosing-lock_index); a PDA has at most
-  100 open locks per coin.
+  [Locks and claiming](LOCKS_AND_CLAIMS.md#for-bots-choosing-lock_index).
 
 ## Things to plan for
 
@@ -116,11 +118,10 @@ or load [idl/like_token_platform.json](../idl/like_token_platform.json) into its
   than `sol_amount`. Read the SOL balance after the call too.
 - **Graduation.** Once the curve is `complete`, `buy` and `sell` fail with
   `AlreadyGraduated` (6007); trade the Raydium pool instead ([Graduation](GRADUATION.md)).
-- **Nesting depth.** Solana allows a stack height of 5. When `buy` creates the buyer's token
-  account it calls the Associated Token program, which calls Token-2022 and System: two
-  levels below Likememe. Keep Likememe at height 3 or less, or create the token account
-  before the call.
-- **Compute units.** A buy uses about 50,000 to 57,000 compute units and a sell about
-  28,000 (measured on mainnet), on top of your own program's.
+- **Nesting depth.** Solana allows a stack height of 5. `buy` calls Jupiter Lock, which calls
+  Token-2022 and logs its event through itself, and the Associated Token program, which calls
+  Token-2022 and System: two levels below Likememe. Keep Likememe at height 3 or less.
+- **Compute units.** A buy uses about 140,000 compute units and a sell about 28,000
+  (measured on mainnet), on top of your own program's.
 - **Events.** `BuyEvent` and `SellEvent` are still logged by the Likememe program inside
   your transaction ([Events](EVENTS.md)).

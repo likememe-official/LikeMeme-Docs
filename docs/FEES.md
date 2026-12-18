@@ -69,9 +69,11 @@ it creates (about 0.011 SOL, see [`create`](instructions/CREATE.md#what-it-costs
 ## Graduation
 
 When a coin graduates, **0.6 SOL** of the SOL the curve collected goes to the platform. The
-rest, minus the cost of opening the Raydium pool (Raydium's 0.15 SOL pool-creation fee,
-account rent and network fees), goes into the Raydium pool with the matching amount of
-reserved tokens. See [Graduation](GRADUATION.md).
+rest, minus Raydium's pool-creation fee (0.15 SOL today) and a 0.1 SOL budget for the rent of
+the pool's accounts (what it does not use also goes to the platform), goes into the Raydium
+pool with the matching amount of reserved tokens. The program does all of this itself; the
+wallet that sends the two graduation steps pays only their network fees.
+See [Graduation](GRADUATION.md).
 
 Nobody pays anything extra at graduation: neither the creator nor the holders.
 
@@ -104,7 +106,6 @@ Not fees of Likememe, but paid by the user:
 
 | | SOL | Comes back? |
 | --- | --- | --- |
-| Token lock, one per buy | 0.00179324 | yes, when fully claimed |
-| Lock counter, one per wallet per coin while it has open locks | 0.00106172 | yes, when its last lock closes |
-| Token account for the coin, if the wallet has none | 0.00151384 | only if the wallet closes it |
+| Lock escrow and its token account (Jupiter Lock), one per buy | 0.00185915 | yes, when the lock is closed after its last claim |
+| Token account for the coin, if the wallet has none | 0.00076735 | only if the wallet closes it |
 | Solana network fee and priority fee | set by the sender | no |

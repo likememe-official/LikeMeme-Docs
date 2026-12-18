@@ -2,7 +2,7 @@
 // as a TypeScript type and value for Anchor 0.29 clients. Same content as like_token_platform.json.
 
 export type LikeTokenPlatform = {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "like_token_platform",
   "instructions": [
     {
@@ -218,18 +218,28 @@ export type LikeTokenPlatform = {
           "isSigner": false
         },
         {
-          "name": "tokenLock",
+          "name": "jupBase",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "lockCounter",
+          "name": "jupEscrow",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "globalLockCounter",
+          "name": "jupEscrowToken",
           "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "jupEventAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "jupLockProgram",
+          "isMut": false,
           "isSigner": false
         },
         {
@@ -507,103 +517,6 @@ export type LikeTokenPlatform = {
       "args": []
     },
     {
-      "name": "withdrawForMigration",
-      "accounts": [
-        {
-          "name": "migrationAuthority",
-          "isMut": true,
-          "isSigner": true
-        },
-        {
-          "name": "globalConfig",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "bondingCurve",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "mint",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "dexVault",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "botTokenAccount",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "tokenProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "systemProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "tradingVault",
-          "isMut": true,
-          "isSigner": false
-        }
-      ],
-      "args": []
-    },
-    {
-      "name": "emergencyMigrationRecovery",
-      "accounts": [
-        {
-          "name": "authority",
-          "isMut": true,
-          "isSigner": true
-        },
-        {
-          "name": "globalConfig",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "bondingCurve",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "mint",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "dexVault",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "adminTokenAccount",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "tokenProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "systemProgram",
-          "isMut": false,
-          "isSigner": false
-        }
-      ],
-      "args": []
-    },
-    {
       "name": "initPlatformParams",
       "accounts": [
         {
@@ -725,6 +638,273 @@ export type LikeTokenPlatform = {
           "type": "u8"
         }
       ]
+    },
+    {
+      "name": "graduate",
+      "accounts": [
+        {
+          "name": "globalConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "dexVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tradingVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeRecipient",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduator",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorWsol",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorToken",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorLp",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "wsolMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "cpmmProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "ammConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "cpmmAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "lpMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "createPoolFee",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "observation",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "token2022Program",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "lockGraduatedLiquidity",
+      "accounts": [
+        {
+          "name": "globalConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeRecipient",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creator",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "graduator",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "lpMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorLp",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "lockProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "lockAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "lockedLpVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorFeeKeyMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorFeeKeyAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorLockedLiquidity",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorFeeKeyMetadata",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformFeeKeyMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformFeeKeyAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformLockedLiquidity",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformFeeKeyMetadata",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "metadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
     }
   ],
   "accounts": [
@@ -1162,6 +1342,46 @@ export type LikeTokenPlatform = {
       ]
     },
     {
+      "name": "JupiterLockCreated",
+      "fields": [
+        {
+          "name": "buyer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "escrow",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "lockIndex",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "cliffTime",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "frequency",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
       "name": "SellEvent",
       "fields": [
         {
@@ -1277,6 +1497,116 @@ export type LikeTokenPlatform = {
         {
           "name": "bot",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "Graduated",
+      "fields": [
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "lpMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "solToPool",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "tokensToPool",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "unsoldBurned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reserveBurned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "platformFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "raydiumFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "lpAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "LiquidityLocked",
+      "fields": [
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "lpAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "creatorLp",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "platformLp",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "creatorFeeKey",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "platformFeeKey",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "rentLeftToPlatform",
+          "type": "u64",
           "index": false
         },
         {
@@ -1447,6 +1777,36 @@ export type LikeTokenPlatform = {
       "code": 6031,
       "name": "InvalidDexVault",
       "msg": "dex_vault is not the PDA [b\\dex_vault\\, mint]"
+    },
+    {
+      "code": 6032,
+      "name": "InvalidJupiterLock",
+      "msg": "Jupiter Lock program or lock base account is not the expected one"
+    },
+    {
+      "code": 6033,
+      "name": "GraduationTooSmall",
+      "msg": "Curve SOL too small to pay graduation costs and seed the pool"
+    },
+    {
+      "code": 6034,
+      "name": "InvalidRaydiumAccount",
+      "msg": "A Raydium account is not the expected one"
+    },
+    {
+      "code": 6035,
+      "name": "RaydiumPoolCreationOff",
+      "msg": "Raydium has turned pool creation off for this AmmConfig"
+    },
+    {
+      "code": 6036,
+      "name": "RaydiumPoolFeeTooHigh",
+      "msg": "Raydium's pool creation fee is above the program's ceiling"
+    },
+    {
+      "code": 6037,
+      "name": "NothingToLock",
+      "msg": "No LP to lock"
     }
   ],
   "metadata": {
@@ -1455,7 +1815,7 @@ export type LikeTokenPlatform = {
 };
 
 export const IDL: LikeTokenPlatform = {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "like_token_platform",
   "instructions": [
     {
@@ -1671,18 +2031,28 @@ export const IDL: LikeTokenPlatform = {
           "isSigner": false
         },
         {
-          "name": "tokenLock",
+          "name": "jupBase",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "lockCounter",
+          "name": "jupEscrow",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "globalLockCounter",
+          "name": "jupEscrowToken",
           "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "jupEventAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "jupLockProgram",
+          "isMut": false,
           "isSigner": false
         },
         {
@@ -1960,103 +2330,6 @@ export const IDL: LikeTokenPlatform = {
       "args": []
     },
     {
-      "name": "withdrawForMigration",
-      "accounts": [
-        {
-          "name": "migrationAuthority",
-          "isMut": true,
-          "isSigner": true
-        },
-        {
-          "name": "globalConfig",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "bondingCurve",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "mint",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "dexVault",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "botTokenAccount",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "tokenProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "systemProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "tradingVault",
-          "isMut": true,
-          "isSigner": false
-        }
-      ],
-      "args": []
-    },
-    {
-      "name": "emergencyMigrationRecovery",
-      "accounts": [
-        {
-          "name": "authority",
-          "isMut": true,
-          "isSigner": true
-        },
-        {
-          "name": "globalConfig",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "bondingCurve",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "mint",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "dexVault",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "adminTokenAccount",
-          "isMut": true,
-          "isSigner": false
-        },
-        {
-          "name": "tokenProgram",
-          "isMut": false,
-          "isSigner": false
-        },
-        {
-          "name": "systemProgram",
-          "isMut": false,
-          "isSigner": false
-        }
-      ],
-      "args": []
-    },
-    {
       "name": "initPlatformParams",
       "accounts": [
         {
@@ -2178,6 +2451,273 @@ export const IDL: LikeTokenPlatform = {
           "type": "u8"
         }
       ]
+    },
+    {
+      "name": "graduate",
+      "accounts": [
+        {
+          "name": "globalConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "mint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "dexVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tradingVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeRecipient",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduator",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorWsol",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorToken",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorLp",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "wsolMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "cpmmProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "ammConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "cpmmAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "lpMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "createPoolFee",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "observation",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "token2022Program",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "lockGraduatedLiquidity",
+      "accounts": [
+        {
+          "name": "globalConfig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "bondingCurve",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "feeRecipient",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creator",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "graduator",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "poolState",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "lpMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "graduatorLp",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token0Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "token1Vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "lockProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "lockAuthority",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "lockedLpVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorFeeKeyMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorFeeKeyAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorLockedLiquidity",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "creatorFeeKeyMetadata",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformFeeKeyMint",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformFeeKeyAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformLockedLiquidity",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "platformFeeKeyMetadata",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "metadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
     }
   ],
   "accounts": [
@@ -2615,6 +3155,46 @@ export const IDL: LikeTokenPlatform = {
       ]
     },
     {
+      "name": "JupiterLockCreated",
+      "fields": [
+        {
+          "name": "buyer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "escrow",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "lockIndex",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "cliffTime",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "frequency",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
       "name": "SellEvent",
       "fields": [
         {
@@ -2730,6 +3310,116 @@ export const IDL: LikeTokenPlatform = {
         {
           "name": "bot",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "Graduated",
+      "fields": [
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "lpMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "solToPool",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "tokensToPool",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "unsoldBurned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "reserveBurned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "platformFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "raydiumFee",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "lpAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "LiquidityLocked",
+      "fields": [
+        {
+          "name": "mint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "pool",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "lpAmount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "creatorLp",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "platformLp",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "creatorFeeKey",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "platformFeeKey",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "rentLeftToPlatform",
+          "type": "u64",
           "index": false
         },
         {
@@ -2900,6 +3590,36 @@ export const IDL: LikeTokenPlatform = {
       "code": 6031,
       "name": "InvalidDexVault",
       "msg": "dex_vault is not the PDA [b\\dex_vault\\, mint]"
+    },
+    {
+      "code": 6032,
+      "name": "InvalidJupiterLock",
+      "msg": "Jupiter Lock program or lock base account is not the expected one"
+    },
+    {
+      "code": 6033,
+      "name": "GraduationTooSmall",
+      "msg": "Curve SOL too small to pay graduation costs and seed the pool"
+    },
+    {
+      "code": 6034,
+      "name": "InvalidRaydiumAccount",
+      "msg": "A Raydium account is not the expected one"
+    },
+    {
+      "code": 6035,
+      "name": "RaydiumPoolCreationOff",
+      "msg": "Raydium has turned pool creation off for this AmmConfig"
+    },
+    {
+      "code": 6036,
+      "name": "RaydiumPoolFeeTooHigh",
+      "msg": "Raydium's pool creation fee is above the program's ceiling"
+    },
+    {
+      "code": 6037,
+      "name": "NothingToLock",
+      "msg": "No LP to lock"
     }
   ],
   "metadata": {

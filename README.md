@@ -43,12 +43,13 @@ is in this repository: [idl/like_token_platform.json](idl/like_token_platform.js
 - A trade costs **1.5%** of its SOL: 1% to the platform, 0.5% to the coin's creator.
   Creating a coin costs 0.08 SOL.
 - One buy can spend at most **1 SOL**. This applies to everyone, the creator included.
-- Each buy sends **10%** of the tokens to the buyer's wallet at once and **locks 90%**.
+- Each buy sends **10%** of the tokens to the buyer's wallet at once and **locks 90%** in
+  a Jupiter Lock escrow of the buyer, which nobody can cancel or redirect.
   One seventh of the locked part opens 3 days after the buy, then one more each day
   (all of it after 9 days).
 - When the curve holds **85 SOL**, the coin graduates: trading on the curve stops and the
   coin moves to a **Raydium CPMM** pool whose liquidity is locked permanently.
-  Likememe's off-chain service creates the Raydium pool.
+  The program creates the pool and locks its liquidity itself, in two steps anyone may send.
   Locks keep running and stay claimable after graduation.
 
 ## Documents
@@ -72,7 +73,9 @@ Instructions, one page each (accounts, data, costs, compute units, code):
 | [`create`](docs/instructions/CREATE.md) | Creates a coin, its bonding curve and vaults; the first buy can follow in the same transaction |
 | [`buy`](docs/instructions/BUY.md) | Buys with SOL: 10% of the tokens now, 90% locked |
 | [`sell`](docs/instructions/SELL.md) | Sells tokens back to the curve for SOL |
-| [`claim_unlocked`](docs/instructions/CLAIM_UNLOCKED.md) | Releases the opened parts of a lock |
+| [`claim_unlocked`](docs/instructions/CLAIM_UNLOCKED.md) | Releases the opened parts of a lock made before 17 December 2026 |
+| [`graduate`](docs/instructions/GRADUATE.md) | Opens the Raydium pool of a complete curve (anyone may send it) |
+| [`lock_graduated_liquidity`](docs/instructions/LOCK_GRADUATED_LIQUIDITY.md) | Locks the new pool's liquidity forever and closes the curve (anyone may send it) |
 | [Collect creator fees](docs/instructions/COLLECT_CREATOR_FEE.md) | After graduation: the creator's half of the Raydium liquidity fees, with the Fee Key |
 
 The IDL is in [idl/](idl/) as JSON and as a TypeScript type for Anchor clients.

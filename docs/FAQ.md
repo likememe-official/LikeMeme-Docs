@@ -28,8 +28,8 @@ Only tokens in your wallet can be sold. Locked tokens must be claimed first, as 
 
 **Can I buy more than 1 SOL?**
 Not in one buy: `sol_amount` is at most 1 SOL, fee included, for every wallet, the creator
-too (`ExceedsMaxBuy`, 6005). A wallet can send several buys. Each one makes its own lock, and
-a wallet can have at most 100 open locks per coin (`TooManyLocks`, 6013).
+too (`ExceedsMaxBuy`, 6005). A wallet can send several buys. Each one makes its own lock,
+with no limit on their number.
 
 **Can I buy an exact number of tokens?**
 There is no instruction for it, but you can compute the SOL needed:
@@ -73,18 +73,20 @@ and in [idl/](../idl/), as JSON and as a TypeScript type for Anchor clients.
 
 | Transaction | Measured on mainnet | Likememe's limit |
 | --- | --- | --- |
-| `buy` | 50,421 to 56,451 | 200,000 |
+| `buy` | about 140,000 | 400,000 |
 | `sell` | 28,225 | 120,000 |
 | `create` alone | 136,648 | 300,000 |
 | `create` + first `buy` | 211,397 | 400,000 |
 | `claim_unlocked` | | 400,000 |
+| `graduate` | | 600,000 |
+| `lock_graduated_liquidity` | | 800,000 |
 
 A limit close to what is used makes a transaction cheaper and easier to land. Add the
 compute units of anything else in the same transaction.
 
 **What priority fee?**
-Your choice. The examples default to 100,000 micro-lamports per compute unit (0.00002 SOL
-for a 200,000 limit). Raise it when the network is busy.
+Your choice. The examples default to 100,000 micro-lamports per compute unit (0.00004 SOL
+for a 400,000 limit). Raise it when the network is busy.
 
 ## Scanners and safety
 

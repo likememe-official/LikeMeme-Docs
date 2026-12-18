@@ -1,6 +1,6 @@
 # Program reference
 
-Program `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like` (Anchor 0.29) on Solana mainnet. Every
+Program `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like` (Anchor) on Solana mainnet. Every
 instruction, account and event is described in the IDL: [idl/like_token_platform.json](../idl/like_token_platform.json),
 also stored on chain in the IDL account `7VyexTTwC6n4smSudNgZFwobmiVLHxhN1CcGDZuFxHyW`.
 This page explains the state an integrator reads and what each user instruction does.
@@ -19,11 +19,16 @@ All accounts below are Anchor accounts: 8 bytes of discriminator
 | Trading vault | Token-2022 associated token account of (mint, bonding curve) | one per coin |
 | Reserve vault | `["dex_vault", mint]` | one per coin |
 | Global lock counter | `["global_locks", bonding_curve]` | one per coin |
-| Token lock | `["lock", bonding_curve, owner, lock_index (u64 little-endian)]` | one per buy |
-| Lock counter | `["lock_counter", bonding_curve, owner]` | one per wallet and coin |
+| Lock base | `["jup_lock_base", bonding_curve, buyer, lock_index (u64 little-endian)]` | one per buy since 17 Dec 2026; signs its Jupiter Lock escrow `["escrow", lock_base]` |
+| Token lock | `["lock", bonding_curve, owner, lock_index (u64 little-endian)]` | one per buy before 17 Dec 2026 |
+| Lock counter | `["lock_counter", bonding_curve, owner]` | one per wallet and coin (locks before 17 Dec 2026) |
+| Graduator | `["graduator", mint]` | the Raydium pool's creator at graduation |
+| Raydium pool | `["cpmm_pool", mint]` | the coin's pool after graduation |
+| Fee Key mints | `["fee_key", mint, 0]` (creator), `["fee_key", mint, 1]` (platform) | the two Burn & Earn Fee Keys |
 
-The trading vault holds the tokens the curve has not sold yet **and** every token that is
-still locked. The reserve vault holds the 206,900,000 tokens kept for the Raydium pool.
+The trading vault holds the tokens the curve has not sold yet, and the tokens of locks made
+before 17 December 2026. Locks made since then are held by their Jupiter Lock escrows. The
+reserve vault holds the 206,900,000 tokens kept for the Raydium pool.
 
 ### From a mint to its bonding curve
 
@@ -128,8 +133,8 @@ Here the price is `0.0300985 / 1069488512.71658` ≈ **2.8143 × 10⁻⁸ SOL**,
 
 ### TokenLock
 
-One per buy, 225 bytes, rent 0.00179324 SOL (paid by the buyer, given back when the lock is
-fully claimed). The lock of LIKEMEME's first buy,
+One per buy made before 17 December 2026 (later buys lock in Jupiter Lock escrows), 225 bytes,
+rent paid by the buyer and given back when the lock is fully claimed. The lock of LIKEMEME's first buy,
 `Fn5GK9GmEJBBwCD6xe2wmXXTiopfSsLNuY4JQDuxva63`:
 
 ```json
@@ -216,7 +221,8 @@ Instruction data is the 8-byte discriminator `sha256("global:<name>")[0..8]` fol
 arguments in Borsh. Each instruction has its own page with the full account list (order,
 addresses, writable and signer), the data layout, the costs, measured compute units and
 code: [`create`](instructions/CREATE.md), [`buy`](instructions/BUY.md),
-[`sell`](instructions/SELL.md), [`claim_unlocked`](instructions/CLAIM_UNLOCKED.md).
+[`sell`](instructions/SELL.md), [`claim_unlocked`](instructions/CLAIM_UNLOCKED.md),
+[`graduate`](instructions/GRADUATE.md), [`lock_graduated_liquidity`](instructions/LOCK_GRADUATED_LIQUIDITY.md).
 Calling them from another program: [CPI](CPI.md).
 
 ### `create(token_index, name, symbol, uri, twitter, telegram, website)`
@@ -248,17 +254,18 @@ Buys tokens with SOL. Signed by the buyer.
   (`SlippageExceeded`, 6006). Only 10% of it reaches the wallet now.
 - The platform params PDA `["params"]` must be the first remaining account (read-only),
   or the buy fails with `MissingPlatformParams` (6026).
-- `lock_index` must be an index with no live lock for that wallet on that coin: see
-  [choosing lock_index](LOCKS_AND_CLAIMS.md#for-bots-choosing-lock_index).
+- `lock_index` must be a number whose lock escrow does not exist yet for that wallet on
+  that coin (a random u64 works): see [choosing lock_index](LOCKS_AND_CLAIMS.md#for-bots-choosing-lock_index).
 - `creator` must be the coin's creator (`InvalidCreator`, 6025) and `fee_recipient` the
   global config's (`InvalidFeeRecipient`, 6022).
 - `buyer_token_account` must be the buyer's Token-2022 associated token account for the mint
   (`InvalidBuyerTokenAccount`, 6027); the program creates it if it is missing.
 
 It prices the buy (see [How a buy is priced](BONDING_CURVE.md#how-a-buy-is-priced)), moves the
-SOL to the curve, pays the fee (platform and creator), sends 10% of the tokens to the buyer,
-creates the `TokenLock` with the other 90%, updates the reserves and emits `BuyEvent`. When
-the curve reaches the threshold, it also sets `complete` and emits `GraduationReached`.
+SOL to the curve, pays the fee (platform and creator), sends the tokens to the buyer and
+locks 90% of them in a new Jupiter Lock escrow of the buyer (`JupiterLockCreated`), updates
+the reserves and emits `BuyEvent`. When the curve reaches the threshold, it also sets
+`complete` and emits `GraduationReached`.
 
 ### `sell(token_amount, min_sol_out)`
 
@@ -273,6 +280,8 @@ seller and the fee from the curve's SOL, updates the reserves and emits `SellEve
 
 ### `claim_unlocked(curve_creator, curve_token_index, lock_index)`
 
+For locks made before 17 December 2026 (`TokenLock`); later locks are claimed from Jupiter
+Lock ([how](LOCKS_AND_CLAIMS.md#option-3--build-the-claim-yourself)).
 Releases the open parts of one lock to its owner. Signed by the owner. The three arguments
 are copied from the lock (offsets 168, 200 and 72).
 
@@ -295,11 +304,18 @@ It pays every part that is open and not yet claimed, and emits `ClaimEvent`. Whe
 part is paid, the lock closes and its rent goes back to the owner.
 [examples/claim-locks.mjs](../examples/claim-locks.mjs) is a complete implementation.
 
+### `graduate` and `lock_graduated_liquidity`
+
+The two steps that move a complete curve to its Raydium pool. Anyone may send them; no
+account signs but the fee payer. See [Graduation](GRADUATION.md),
+[`graduate`](instructions/GRADUATE.md) and [`lock_graduated_liquidity`](instructions/LOCK_GRADUATED_LIQUIDITY.md).
+
 ### Other instructions
 
 The other instructions in the IDL are administrative: only the platform can sign them
-(setting up the program and its params, pausing trading, and moving a graduated coin to
-Raydium). Users, bots and wallets never need them.
+(setting up the program and its params, pausing trading). Users, bots and wallets never
+need them. There is no instruction that lets anyone take a coin's
+SOL or tokens out of the curve.
 
 ## Discriminators
 
@@ -309,6 +325,8 @@ Raydium). Users, bots and wallets never need them.
 | instruction `buy` | `[102,6,61,18,1,218,235,234]` | `66063d1201daebea` |
 | instruction `sell` | `[51,230,133,164,1,127,131,173]` | `33e685a4017f83ad` |
 | instruction `claim_unlocked` | `[70,139,1,246,166,193,64,143]` | `468b01f6a6c1408f` |
+| instruction `graduate` | `[45,235,225,181,17,218,64,130]` | `2debe1b511da4082` |
+| instruction `lock_graduated_liquidity` | `[28,54,72,73,35,3,59,238]` | `1c36484923033bee` |
 | account `BondingCurve` | `[23,183,248,55,96,216,172,96]` | `17b7f83760d8ac60` |
 | account `TokenLock` | `[73,228,144,241,154,44,93,238]` | `49e490f19a2c5dee` |
 | account `LockCounter` | `[206,162,70,243,233,176,193,70]` | `cea246f3e9b0c146` |
@@ -334,7 +352,6 @@ and wallets can meet:
 | 6009 | TokensStillLocked | the first 3 days of that lock are not over |
 | 6010 | NothingToClaim | no new part has opened since the last claim |
 | 6011 | PlatformPaused | trading and creation are paused |
-| 6013 | TooManyLocks | 100 open locks on this coin for this wallet: claim some first |
 | 6017 | InsufficientFunds | the curve cannot pay this sell |
 | 6019 | InvalidTokenIndex | `token_index` is not `total_tokens_created`: read it again and resend |
 | 6021 | Unauthorized | the claim arguments do not match the lock |
@@ -346,3 +363,9 @@ and wallets can meet:
 | 6027 | InvalidBuyerTokenAccount | not the buyer's Token-2022 associated token account for this mint |
 | 6030 | ZeroBuy | the buy would receive no tokens |
 | 6031 | InvalidDexVault | the reserve vault passed to `create` is not `["dex_vault", mint]` |
+| 6032 | InvalidJupiterLock | the Jupiter Lock program or the lock base passed to `buy` is not the expected one |
+| 6033 | GraduationTooSmall | the curve's SOL cannot pay the graduation costs and seed the pool with 0.5 SOL |
+| 6034 | InvalidRaydiumAccount | a Raydium account passed to a graduation step is not the expected one |
+| 6035 | RaydiumPoolCreationOff | Raydium has turned pool creation off for the AmmConfig |
+| 6036 | RaydiumPoolFeeTooHigh | Raydium's pool-creation fee is above 0.5 SOL |
+| 6037 | NothingToLock | the graduator holds no LP to lock |

@@ -16,6 +16,9 @@ times in unix seconds.
 | SellEvent | `[62,47,55,10,165,3,220,42]` | `3e2f370aa503dc2a` |
 | ClaimEvent | `[93,15,70,170,48,140,212,219]` | `5d0f46aa308cd4db` |
 | GraduationReached | `[221,73,227,216,30,135,91,67]` | `dd49e3d81e875b43` |
+| JupiterLockCreated | `[37,192,158,210,98,62,114,226]` | `25c09ed2623e72e2` |
+| Graduated | `[51,241,66,50,140,245,156,192]` | `33f142328cf59cc0` |
+| LiquidityLocked | `[150,201,204,183,217,13,119,185]` | `96c9ccb7d90d77b9` |
 
 ## BuyEvent
 
@@ -26,7 +29,7 @@ times in unix seconds.
 | sol_amount | u64 | lamports charged, **fee included** |
 | tokens_received | u64 | the whole buy (immediate + locked) |
 | immediate_tokens | u64 | sent to the buyer's wallet now (10%) |
-| locked_tokens | u64 | put in a lock (90%) |
+| locked_tokens | u64 | put in the buyer's Jupiter Lock escrow (90%) |
 | fee | u64 | lamports, platform + creator |
 | timestamp | i64 | |
 
@@ -96,6 +99,56 @@ Emitted by the buy that reaches the threshold, right before its `BuyEvent`. The 
 complete and trading on it has stopped; the coin's next trades happen on its Raydium CPMM
 pool.
 
+## JupiterLockCreated
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| buyer | Pubkey | the escrow's creator and recipient |
+| mint | Pubkey | |
+| escrow | Pubkey | the Jupiter Lock escrow `["escrow", lock_base]` |
+| lock_index | u64 | the `lock_index` of the buy |
+| amount | u64 | tokens locked (90% of the buy) |
+| cliff_time | i64 | when the first seventh opens |
+| frequency | i64 | seconds between each of the six later parts (one seventh each) |
+
+Emitted by every `buy`, before its `BuyEvent`. Jupiter Lock also logs its own event for the
+escrow.
+
+## Graduated
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| mint | Pubkey | |
+| pool | Pubkey | the Raydium CPMM pool, `["cpmm_pool", mint]` of the program |
+| lp_mint | Pubkey | the pool's LP mint |
+| sol_to_pool | u64 | lamports in the pool |
+| tokens_to_pool | u64 | tokens in the pool |
+| unsold_burned | u64 | tokens the curve did not sell, burned |
+| reserve_burned | u64 | reserved tokens the pool did not need, burned |
+| platform_fee | u64 | lamports to the platform (0.6 SOL, plus any SOL the reserve could not match) |
+| raydium_fee | u64 | Raydium's pool-creation fee |
+| lp_amount | u64 | LP tokens minted, all locked by the next step |
+| timestamp | i64 | |
+
+Emitted by [`graduate`](instructions/GRADUATE.md). From here on the coin trades on the pool.
+
+## LiquidityLocked
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| mint | Pubkey | |
+| pool | Pubkey | |
+| lp_amount | u64 | all the LP tokens locked |
+| creator_lp | u64 | locked with the creator's Fee Key |
+| platform_lp | u64 | locked with the platform's Fee Key |
+| creator_fee_key | Pubkey | the creator's Fee Key mint, `["fee_key", mint, 0]` |
+| platform_fee_key | Pubkey | the platform's Fee Key mint, `["fee_key", mint, 1]` |
+| rent_left_to_platform | u64 | what the 0.1 SOL rent budget did not use |
+| timestamp | i64 | |
+
+Emitted by [`lock_graduated_liquidity`](instructions/LOCK_GRADUATED_LIQUIDITY.md), which also
+closes the bonding curve.
+
 ## ClaimEvent
 
 | Field | Type | Meaning |
@@ -107,8 +160,9 @@ pool.
 | timestamp | i64 | |
 | fully_claimed | bool | `true` when the lock is now empty and closed |
 
-Locked tokens released to their owner. This is not a trade: those tokens were counted in the
-`BuyEvent.tokens_received` of the original buy.
+Locked tokens of a `TokenLock` (a lock made before 17 December 2026) released to their
+owner. This is not a trade: those tokens were counted in the `BuyEvent.tokens_received` of
+the original buy. Claims of later locks happen in Jupiter Lock, which logs its own event.
 
 ## Example
 

@@ -1,6 +1,9 @@
 # `claim_unlocked`
 
 Pays the owner of a `TokenLock` every part of it that has opened and is not claimed yet.
+`TokenLock`s are the locks of buys made before 17 December 2026; later buys lock in a Jupiter
+Lock escrow of the buyer, claimed from Jupiter Lock
+([how](../LOCKS_AND_CLAIMS.md#option-3--build-the-claim-yourself)).
 The rule (3 days, then one seventh a day) and the ways to claim without code are in
 [Locks and claiming](../LOCKS_AND_CLAIMS.md).
 

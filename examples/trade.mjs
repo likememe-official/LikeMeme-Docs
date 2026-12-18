@@ -16,6 +16,7 @@
 // Only bonding-curve coins trade here; a graduated coin trades on Raydium (see docs/GRADUATION.md).
 
 import fs from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import {
   ComputeBudgetProgram, Connection, Keypair, PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY,
   TransactionInstruction, TransactionMessage, VersionedTransaction,
@@ -30,7 +31,8 @@ const SELL = Buffer.from([51, 230, 133, 164, 1, 127, 131, 173]); // sha256("glob
 const FEE_BPS = 150n;
 const MAX_BUY = 1_000_000_000n;           // 1 SOL per buy, fee included
 const GRADUATION = 85_000_000_000n;       // the value in the ["params"] account
-const MAX_LOCK_INDEX = 128;
+// Every buy locks 90% in a Jupiter Lock escrow of the buyer (since 17 Dec 2026).
+const JUP_LOCK = new PublicKey('LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn');
 const DECIMALS = 6;
 
 // ---- arguments --------------------------------------------------------------
@@ -139,19 +141,24 @@ function quoteSell(c, tokenAmount) {
 }
 
 // ---- instructions ------------------------------------------------------------
-async function firstFreeLockIndex(curve, owner) {
-  const addresses = Array.from({ length: MAX_LOCK_INDEX }, (_, i) =>
-    pda([Buffer.from('lock'), curve.toBuffer(), owner.toBuffer(), u64le(i)]));
-  for (let start = 0; start < addresses.length; start += 100) { // 100 accounts per RPC call at most
-    const infos = await connection.getMultipleAccountsInfo(addresses.slice(start, start + 100));
-    const free = infos.findIndex((info) => info === null);
-    if (free >= 0) return start + free;
+const jupPda = (seeds) => PublicKey.findProgramAddressSync(seeds, JUP_LOCK)[0];
+const lockBase = (curve, owner, lockIndex) =>
+  pda([Buffer.from('jup_lock_base'), curve.toBuffer(), owner.toBuffer(), u64le(lockIndex)]);
+
+// Any number whose escrow does not exist yet works: a random one lets one wallet send
+// several buys at once without two of them picking the same number.
+async function freeLockIndex(curve, owner) {
+  for (;;) {
+    const lockIndex = randomBytes(8).readBigUInt64LE();
+    const escrow = jupPda([Buffer.from('escrow'), lockBase(curve, owner, lockIndex).toBuffer()]);
+    if (!(await connection.getAccountInfo(escrow))) return lockIndex;
   }
-  throw new Error('no free lock index: claim some locks first');
 }
 
 function buyInstruction(ctx, solAmount, minTokensOut, lockIndex) {
   const { curve, c, feeRecipient } = ctx;
+  const base = lockBase(curve, user, lockIndex);
+  const escrow = jupPda([Buffer.from('escrow'), base.toBuffer()]);
   const keys = [
     { pubkey: user, isSigner: true, isWritable: true },
     { pubkey: c.creator, isSigner: false, isWritable: true },
@@ -160,9 +167,12 @@ function buyInstruction(ctx, solAmount, minTokensOut, lockIndex) {
     { pubkey: mint, isSigner: false, isWritable: false },
     { pubkey: getAssociatedTokenAddressSync(mint, curve, true, TOKEN_2022_PROGRAM_ID), isSigner: false, isWritable: true },
     { pubkey: getAssociatedTokenAddressSync(mint, user, true, TOKEN_2022_PROGRAM_ID), isSigner: false, isWritable: true },
-    { pubkey: pda([Buffer.from('lock'), curve.toBuffer(), user.toBuffer(), u64le(lockIndex)]), isSigner: false, isWritable: true },
-    { pubkey: pda([Buffer.from('lock_counter'), curve.toBuffer(), user.toBuffer()]), isSigner: false, isWritable: true },
-    { pubkey: pda([Buffer.from('global_locks'), curve.toBuffer()]), isSigner: false, isWritable: true },
+    // the buyer's Jupiter Lock escrow, created by this buy
+    { pubkey: base, isSigner: false, isWritable: true },
+    { pubkey: escrow, isSigner: false, isWritable: true },
+    { pubkey: getAssociatedTokenAddressSync(mint, escrow, true, TOKEN_2022_PROGRAM_ID), isSigner: false, isWritable: true },
+    { pubkey: jupPda([Buffer.from('__event_authority')]), isSigner: false, isWritable: false },
+    { pubkey: JUP_LOCK, isSigner: false, isWritable: false },
     { pubkey: feeRecipient, isSigner: false, isWritable: true },
     { pubkey: TOKEN_2022_PROGRAM_ID, isSigner: false, isWritable: false },
     { pubkey: ASSOCIATED_TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
@@ -260,10 +270,10 @@ if (action === 'buy') {
   if (!(solAmount > 0n) || solAmount > MAX_BUY) throw new Error('a buy is more than 0 and at most 1 SOL, fee included');
   const q = quoteBuy(c, solAmount);
   const minTokensOut = (q.tokensOut * (10_000n - slippageBps)) / 10_000n;
-  const lockIndex = await firstFreeLockIndex(curve, user);
+  const lockIndex = await freeLockIndex(curve, user);
   console.log(`buy ${sol(solAmount)} SOL → about ${tokens(q.tokensOut)} tokens (at least ${tokens(minTokensOut)}), ` +
-    `${tokens(q.immediate)} to the wallet now, the rest in lock #${lockIndex}`);
-  await run(buyInstruction(ctx, solAmount, minTokensOut, lockIndex), 200_000);
+    `${tokens(q.immediate)} free in the wallet, the rest in a Jupiter Lock escrow (lock index ${lockIndex})`);
+  await run(buyInstruction(ctx, solAmount, minTokensOut, lockIndex), 400_000);
 } else {
   const account = getAssociatedTokenAddressSync(mint, user, true, TOKEN_2022_PROGRAM_ID);
   const balance = BigInt((await connection.getTokenAccountBalance(account)).value.amount);
