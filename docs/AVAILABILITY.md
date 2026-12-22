@@ -2,7 +2,7 @@
 
 Likememe is **not offered** in the countries and regions below, and must not be used from
 them. In these places crypto-assets are banned or heavily restricted, a platform like
-Likememe could need a local licence or registration, or comprehensive sanctions apply.
+Likememe would need a local licence, or comprehensive sanctions apply.
 
 | Country or region | Country code |
 | --- | --- |
@@ -15,7 +15,6 @@ Likememe could need a local licence or registration, or comprehensive sanctions 
 | Nepal | `NP` |
 | North Korea | `KP` |
 | Turkey (Türkiye) | `TR` |
-| United States, including Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, the Northern Mariana Islands and the U.S. Minor Outlying Islands | `US` `PR` `GU` `VI` `AS` `MP` `UM` |
 | Vietnam | `VN` |
 | The Crimea region of Ukraine (including Sevastopol), and the Donetsk and Luhansk regions of Ukraine | — |
 

@@ -11,10 +11,9 @@ Website: https://likememe.fun · X: https://x.com/likelamm
 > made the buy. See [Claiming locked tokens](docs/LOCKS_AND_CLAIMS.md).
 
 > **Not available everywhere.** Likememe is not offered in Algeria, Bangladesh, China, Cuba,
-> Iran, Kuwait, Nepal, North Korea, Turkey, the United States (with its territories) and
-> Vietnam, nor in the Crimea, Donetsk and Luhansk regions of Ukraine, including through bots
-> or scripts. Using a VPN to get around this is forbidden. See
-> [Where Likememe is available](docs/AVAILABILITY.md).
+> Iran, Kuwait, Nepal, North Korea, Turkey and Vietnam, nor in the Crimea, Donetsk and
+> Luhansk regions of Ukraine, including through bots or scripts. Using a VPN to get around
+> this is forbidden. See [Where Likememe is available](docs/AVAILABILITY.md).
 
 ## Addresses (Solana mainnet)
 
