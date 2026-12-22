@@ -50,9 +50,8 @@ locker `LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE`, "Metaplex" is
 
 ## What it does
 
-1. Checks the platform is not paused (`PlatformPaused`, 6011), the curve is `migrated`
-   (`NotGraduatedYet`, 6015) and the pool, LP mint and vaults are the pool's
-   (`InvalidRaydiumAccount`, 6034).
+1. Checks the curve is `migrated` (`NotGraduatedYet`, 6015) and the pool, LP mint and
+   vaults are the pool's (`InvalidRaydiumAccount`, 6034).
 2. Locks the graduator's LP tokens with Burn & Earn in two parts: half with a Fee Key NFT
    minted to the coin's creator, the other half with one minted to the fee recipient. At
    least 2 LP tokens are needed (`NothingToLock`, 6037). The liquidity can never be withdrawn;

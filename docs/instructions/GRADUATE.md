@@ -51,8 +51,8 @@ Raydium account fails with `InvalidRaydiumAccount` (6034).
 
 ## What it does
 
-1. Checks the platform is not paused (`PlatformPaused`, 6011), the curve is `complete`
-   (`NotGraduatedYet`, 6015) and not yet `migrated` (`AlreadyMigrated`, 6008).
+1. Checks the curve is `complete` (`NotGraduatedYet`, 6015) and not yet `migrated`
+   (`AlreadyMigrated`, 6008).
 2. Reads Raydium's pool-creation fee from the AmmConfig: it must be on
    (`RaydiumPoolCreationOff`, 6035) and at most 0.5 SOL (`RaydiumPoolFeeTooHigh`, 6036).
 3. Splits the curve's SOL (all of it above the curve account's rent): 0.6 SOL to the fee

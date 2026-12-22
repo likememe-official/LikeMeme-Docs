@@ -99,8 +99,7 @@ creator's wallet in the same transaction. Platform fees go to
 `8iZuCijvXoRmxvxNJxUuvs6Do9kgbBfmaojrkhjiW2p3`.
 
 If the creator's wallet holds so little SOL that receiving its part would leave it below
-Solana's rent-exempt minimum, that part goes to the platform instead, so a creator can never
-make trades fail by emptying their wallet.
+Solana's rent-exempt minimum, that part goes to the platform instead.
 
 ## Limits
 

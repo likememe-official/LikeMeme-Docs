@@ -10,7 +10,7 @@ The rule (3 days, then one seventh a day) and the ways to claim without code are
 Signed by the **lock's owner**, the wallet that made the buy. Nobody else can claim, and the
 tokens can only go to that wallet.
 
-Works while the platform is paused and after the coin has graduated.
+A claim always works, before and after the coin's graduation.
 
 ## Instruction data (56 bytes)
 

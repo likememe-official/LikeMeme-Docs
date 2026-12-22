@@ -86,8 +86,8 @@ applies to new buys and never moves the dates of an existing lock.
   `create`, `buy` and `sell` refuse any other address (`InvalidFeeRecipient`, 6022).
 - `total_tokens_created`: the number of coins created so far, and the `token_index` the next
   `create` must use.
-- `paused`: while `true`, `create`, `buy` and `sell` fail with `PlatformPaused` (6011).
-  `claim_unlocked` keeps working.
+- `paused`: normally `false`. While `true`, `create`, `buy`, `sell` and the two graduation
+  steps fail with `PlatformPaused` (6011); claims keep working.
 
 The other fields of this account are administrative.
 
@@ -312,10 +312,9 @@ account signs but the fee payer. See [Graduation](GRADUATION.md),
 
 ### Other instructions
 
-The other instructions in the IDL are administrative: only the platform can sign them
-(setting up the program and its params, pausing trading). Users, bots and wallets never
-need them. There is no instruction that lets anyone take a coin's
-SOL or tokens out of the curve.
+The other instructions in the IDL are administrative: only the platform can sign them, and
+users, bots and wallets never need them. There is no instruction that lets anyone take a
+coin's SOL or tokens out of the curve.
 
 ## Discriminators
 

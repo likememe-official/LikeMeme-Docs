@@ -33,8 +33,8 @@ No remaining account. A sell creates no account, so it costs only the network fe
 
 ## What it does
 
-1. Checks the platform is not paused (`PlatformPaused`, 6011) and the coin has not graduated
-   (`AlreadyGraduated` 6007, `AlreadyMigrated` 6008).
+1. Checks the coin is still on its bonding curve (`AlreadyGraduated` 6007 or
+   `AlreadyMigrated` 6008 mean it now trades on Raydium).
 2. Prices the sell ([formulas](../BONDING_CURVE.md#how-a-sell-is-priced)):
 
    ```

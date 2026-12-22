@@ -66,8 +66,6 @@ characters.
 5. Charges the 0.08 SOL creation fee, adds 1 to `total_tokens_created` and emits
    [`TokenCreated`](../EVENTS.md).
 
-Fails with `PlatformPaused` (6011) while the platform is paused.
-
 ## Choosing `token_index`
 
 `token_index` is a global counter, not a per-creator one: read `total_tokens_created` from
@@ -75,9 +73,8 @@ the global config (offset 104, `u64`) right before sending. If another coin is c
 first, your transaction fails with `InvalidTokenIndex` (6019): read the counter again,
 derive the new curve address, and send again.
 
-Global config layout: 8 discriminator, `authority` (32), `fee_recipient` (32), a third
-administrative key (32), `total_tokens_created` (`u64`, offset 104), `paused` (`bool`,
-offset 112).
+In the global config, `fee_recipient` is at offset 40 (32 bytes) and `total_tokens_created`
+at offset 104 (`u64`, little-endian).
 
 ## The metadata file
 

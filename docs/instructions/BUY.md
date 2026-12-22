@@ -54,8 +54,8 @@ Rent at today's rate (`getMinimumBalanceForRentExemption`):
 
 ## What it does
 
-1. Checks the platform is not paused (`PlatformPaused`, 6011) and the coin has not graduated
-   (`AlreadyGraduated` 6007, `AlreadyMigrated` 6008).
+1. Checks the coin is still on its bonding curve (`AlreadyGraduated` 6007 or
+   `AlreadyMigrated` 6008 mean it now trades on Raydium).
 2. Prices the buy ([formulas](../BONDING_CURVE.md#how-a-buy-is-priced)):
    `fee = sol_amount × 150 / 10000`, the rest goes into the curve. On the last buy before
    graduation, only the tokens left are sold and only their price is charged.

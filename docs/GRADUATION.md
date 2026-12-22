@@ -62,8 +62,8 @@ liquidity:
 2. It closes the `BondingCurve` account and sends what is left of the rent budget to the
    platform, then emits [`LiquidityLocked`](EVENTS.md#liquiditylocked).
 
-Pausing the platform also stops both steps (`PlatformPaused`, 6011). If Raydium ever stopped
-accepting pools from this program, a graduation would wait for a program upgrade.
+If Raydium ever stopped accepting pools from this program, a graduation would wait for a
+program upgrade.
 
 Tokens still locked for buyers are **not** touched. Locks made since 17 December 2026 are
 Jupiter Lock escrows of their buyers; earlier locks stay in the trading vault. Both keep

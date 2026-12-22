@@ -56,8 +56,7 @@ recorded on the coin's bonding curve, and `buy` and `sell` refuse any other acco
 
 One exception: if the creator's wallet would still hold less than Solana's rent-exempt
 minimum after receiving its part (0.00089088 SOL for a plain wallet), that part goes to the
-platform instead. A wallet below that minimum cannot receive a small transfer, so without
-this rule a creator could make small trades on their own coin fail by emptying their wallet.
+platform instead.
 
 `BuyEvent.fee` and `SellEvent.fee` give the whole fee (platform + creator).
 
