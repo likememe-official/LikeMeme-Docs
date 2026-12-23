@@ -26,7 +26,7 @@ Signed by the **buyer**.
 | 4 | mint | | | `mint` of the bonding curve (`InvalidMint`, 6024) |
 | 5 | trading vault | yes | | Token-2022 associated token account of (mint, bonding curve) |
 | 6 | buyer token account | yes | | Token-2022 associated token account of (mint, buyer); **created by the program if missing** (`InvalidBuyerTokenAccount`, 6027) |
-| 7 | lock base | yes | | `["jup_lock_base", bonding_curve, buyer, lock_index (u64 LE)]` of Likememe (`InvalidJupiterLock`, 6032) |
+| 7 | lock base | yes | | `["jup_lock_base", bonding_curve, buyer, lock_index (u64 LE)]` of LikeMeme (`InvalidJupiterLock`, 6032) |
 | 8 | lock escrow | yes | | `["escrow", lock_base]` of Jupiter Lock; created here |
 | 9 | escrow token account | yes | | Token-2022 associated token account of (mint, lock escrow); created here |
 | 10 | Jupiter Lock event authority | | | `["__event_authority"]` of Jupiter Lock = `AqUDk3wybxjZujrNbKmjr2YTUZ8RA1a1nyGgs1zSmvTG` |
@@ -70,7 +70,7 @@ Rent at today's rate (`getMinimumBalanceForRentExemption`):
    - `amount_per_period` = locked ÷ 7 (rounded down), `number_of_period` = 6, and
      `cliff_unlock_amount` = the rest (1/7 plus the rounding remainder);
    - `cancel_mode = 0` and `update_recipient_mode = 0`: nobody can cancel the lock or
-     change who receives it, not the buyer and not Likememe.
+     change who receives it, not the buyer and not LikeMeme.
 
    If the lock cannot be made, the whole buy fails. Emits
    [`JupiterLockCreated`](../EVENTS.md#jupiterlockcreated).
@@ -107,7 +107,7 @@ while (solAmount - (solAmount * 150n) / 10000n < toCurve) solAmount++;
 ## Compute units
 
 Simulated on mainnet: about **140,000** compute units for a 0.01 SOL buy that creates the
-lock escrow and its token account. Likememe sets a limit of **400,000** per buy.
+lock escrow and its token account. LikeMeme sets a limit of **400,000** per buy.
 
 ## Code
 

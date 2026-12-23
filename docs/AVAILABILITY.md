@@ -1,8 +1,8 @@
-# Where Likememe is available
+# Where LikeMeme is available
 
-Likememe is **not offered** in the countries and regions below, and must not be used from
+LikeMeme is **not offered** in the countries and regions below, and must not be used from
 them. In these places crypto-assets are banned or heavily restricted, a platform like
-Likememe would need a local licence, or comprehensive sanctions apply.
+LikeMeme would need a local licence, or comprehensive sanctions apply.
 
 | Country or region | Country code |
 | --- | --- |
@@ -23,13 +23,13 @@ is the one that applies. This page follows it.
 
 ## What it covers
 
-- Likememe's website and Android app are closed to visitors from these places.
-- The rule covers buying, selling and creating coins on Likememe in any way: through the
-  website, the app, or a bot, a script, a wallet or another app that calls the Likememe
+- LikeMeme's website and Android app are closed to visitors from these places.
+- The rule covers buying, selling and creating coins on LikeMeme in any way: through the
+  website, the app, or a bot, a script, a wallet or another app that calls the LikeMeme
   program directly.
-- You may use Likememe only if you are not located in, and not a resident of, one of these
+- You may use LikeMeme only if you are not located in, and not a resident of, one of these
   places.
-- Likememe finds the country from the connection (the IP address). It does not ask for
+- LikeMeme finds the country from the connection (the IP address). It does not ask for
   identity documents.
 
 ## No VPN
@@ -37,7 +37,7 @@ is the one that applies. This page follows it.
 Do not use a VPN, a proxy or any other tool to hide where you are and get around this
 restriction. If you do, you break the Terms of Service, you may break the laws of your
 country and sanctions laws, and you alone bear the consequences, including legal ones.
-Likememe may refuse or end access to its apps for anyone who does so, and is not
+LikeMeme may refuse or end access to its apps for anyone who does so, and is not
 responsible for any loss that follows.
 
 ## Changes

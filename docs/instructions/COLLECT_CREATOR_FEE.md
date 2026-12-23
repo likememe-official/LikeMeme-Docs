@@ -76,7 +76,7 @@ followed by `fee_lp_amount` (`u64`); `18446744073709551615` (`u64::MAX`) collect
 | 16 | Token-2022 program `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb` | | |
 | 17 | Memo program `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` | | |
 
-One side of every Likememe pool is wrapped SOL (`So11111111111111111111111111111111111111112`,
+One side of every LikeMeme pool is wrapped SOL (`So11111111111111111111111111111111111111112`,
 classic token program), the other is the coin (Token-2022). Before the instruction, create
 both receiving accounts with idempotent associated-token-account instructions (each with the
 right token program); after it, close the wrapped SOL account to get plain SOL.
@@ -122,4 +122,4 @@ const collect = new TransactionInstruction({
 
 To see what a claim would pay without sending it, simulate the transaction and compare the
 two receiving accounts before and after. A claim used between 56,000 and 161,000 compute
-units in Likememe's tests; the website sets a limit of 400,000.
+units in LikeMeme's tests; the website sets a limit of 400,000.

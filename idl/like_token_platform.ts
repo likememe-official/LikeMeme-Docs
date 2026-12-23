@@ -1,4 +1,4 @@
-// The Anchor IDL of the Likememe program, Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like,
+// The Anchor IDL of the LikeMeme program, Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like,
 // as a TypeScript type and value for Anchor 0.29 clients. Same content as like_token_platform.json.
 
 export type LikeTokenPlatform = {

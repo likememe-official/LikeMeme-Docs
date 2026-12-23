@@ -57,7 +57,7 @@ the Token-2022 error `0x1` (insufficient funds).
 
 ## Compute units
 
-Measured on mainnet: **28,225** compute units for a sell. Likememe sets a limit of
+Measured on mainnet: **28,225** compute units for a sell. LikeMeme sets a limit of
 **120,000**.
 
 ## Code

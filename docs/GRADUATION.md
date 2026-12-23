@@ -28,7 +28,7 @@ the buyer pays only for those ([details](BONDING_CURVE.md#how-a-buy-is-priced)).
 
 Two instructions finish the graduation. **Anyone may send them**, and no wallet ever holds
 the coin's SOL or tokens on the way: the program checks every account and moves everything
-itself. Likememe's servers send both automatically, normally within seconds of the
+itself. LikeMeme's servers send both automatically, normally within seconds of the
 completing buy; if they did not, any wallet could, paying only the network fees.
 
 **[`graduate`](instructions/GRADUATE.md)** creates the pool:
@@ -47,8 +47,8 @@ completing buy; if they did not, any wallet could, paying only the network fees.
    fewer tokens, the pool gets less SOL instead and that SOL goes to the platform.
 3. It opens the Raydium CPMM pool (WSOL / coin, AmmConfig
    `D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2`, 0.25% fee) at the address
-   `["cpmm_pool", mint]` of the Likememe program, with `["graduator", mint]` as its creator.
-   Only the Likememe program can sign for these two addresses, so nobody can take the pool's
+   `["cpmm_pool", mint]` of the LikeMeme program, with `["graduator", mint]` as its creator.
+   Only the LikeMeme program can sign for these two addresses, so nobody can take the pool's
    address first.
 4. It sets `migrated = true` on the curve and emits [`Graduated`](EVENTS.md#graduated).
 
@@ -83,8 +83,8 @@ const [pool] = PublicKey.findProgramAddressSync([Buffer.from('cpmm_pool'), mint.
 The `Graduated` event names it too. Raydium's API also lists it:
 `https://api-v3.raydium.io/pools/info/mint?mint1=<MINT>&poolType=all&poolSortField=default&sortType=desc&pageSize=10&page=1`
 
-**Which pool is Likememe's.** Anyone can open another Raydium pool for the same coin.
-Likememe's is the one at `["cpmm_pool", mint]`, whose liquidity is locked in Burn & Earn.
+**Which pool is LikeMeme's.** Anyone can open another Raydium pool for the same coin.
+LikeMeme's is the one at `["cpmm_pool", mint]`, whose liquidity is locked in Burn & Earn.
 
 ## For indexers
 

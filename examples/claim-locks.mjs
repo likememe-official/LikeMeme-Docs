@@ -1,8 +1,8 @@
-// Find every Likememe lock a wallet owns and claim what has unlocked.
+// Find every LikeMeme lock a wallet owns and claim what has unlocked.
 //
 // Two kinds of locks: since 17 Dec 2026 each buy locks its 90% in a Jupiter Lock escrow
 // of the buyer (claimed from Jupiter Lock); earlier buys made a TokenLock of the
-// Likememe program (claimed with claim_unlocked). This script handles both, and any
+// LikeMeme program (claimed with claim_unlocked). This script handles both, and any
 // other Jupiter Lock escrow the wallet receives.
 //
 // For buyers who did not use the website: trading bots, scripts, other apps.
@@ -165,7 +165,7 @@ function escrowClaimable(e, now) {
 }
 
 // claim_v2 everything unlocked to the recipient; on the last claim, the creator (the
-// buyer, for a Likememe buy) also closes the escrow and gets its rent back.
+// buyer, for a LikeMeme buy) also closes the escrow and gets its rent back.
 function escrowInstructions(e, close) {
   const escrowToken = getAssociatedTokenAddressSync(e.mint, e.address, true, e.tokenProgram);
   const ownerToken = getAssociatedTokenAddressSync(e.mint, owner, true, e.tokenProgram);

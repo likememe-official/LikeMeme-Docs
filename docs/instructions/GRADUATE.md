@@ -5,7 +5,7 @@ The first of the two steps that move a complete curve to Raydium
 and reserved tokens. **Anyone may send it**; no account signs except the transaction's fee
 payer, who pays only the network fee. The new accounts' rent comes from the curve's SOL.
 
-Likememe's servers send it automatically, normally within seconds of the completing buy.
+LikeMeme's servers send it automatically, normally within seconds of the completing buy.
 
 ## Instruction data (8 bytes)
 
@@ -15,18 +15,18 @@ Likememe's servers send it automatically, normally within seconds of the complet
 
 ## Accounts
 
-"Likememe" is `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like`, "CPMM" is Raydium CPMM
+"LikeMeme" is `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like`, "CPMM" is Raydium CPMM
 `CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C`.
 
 | # | Account | Writable | Address |
 | --- | --- | --- | --- |
-| 0 | global config | | `["config"]` of Likememe |
-| 1 | bonding curve | yes | `["curve", creator, token_index (u64 LE)]` of Likememe |
+| 0 | global config | | `["config"]` of LikeMeme |
+| 1 | bonding curve | yes | `["curve", creator, token_index (u64 LE)]` of LikeMeme |
 | 2 | mint | yes | the coin |
-| 3 | reserve vault | yes | `["dex_vault", mint]` of Likememe |
+| 3 | reserve vault | yes | `["dex_vault", mint]` of LikeMeme |
 | 4 | trading vault | yes | Token-2022 associated token account of (mint, bonding curve) |
 | 5 | fee recipient | yes | `8iZuCijvXoRmxvxNJxUuvs6Do9kgbBfmaojrkhjiW2p3` (the global config's) |
-| 6 | graduator | yes | `["graduator", mint]` of Likememe |
+| 6 | graduator | yes | `["graduator", mint]` of LikeMeme |
 | 7 | graduator WSOL account | yes | SPL Token associated token account of (WSOL, graduator) |
 | 8 | graduator token account | yes | Token-2022 associated token account of (mint, graduator) |
 | 9 | graduator LP account | yes | SPL Token associated token account of (LP mint, graduator) |
@@ -34,7 +34,7 @@ Likememe's servers send it automatically, normally within seconds of the complet
 | 11 | Raydium CPMM program | | `CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C` |
 | 12 | AmmConfig | | `D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2` (0.25% fee) |
 | 13 | CPMM authority | | `["vault_and_lp_mint_auth_seed"]` of CPMM |
-| 14 | pool | yes | `["cpmm_pool", mint]` of **Likememe** |
+| 14 | pool | yes | `["cpmm_pool", mint]` of **LikeMeme** |
 | 15 | LP mint | yes | `["pool_lp_mint", pool]` of CPMM |
 | 16 | token 0 vault | yes | `["pool_vault", pool, token_0_mint]` of CPMM |
 | 17 | token 1 vault | yes | `["pool_vault", pool, token_1_mint]` of CPMM |
@@ -67,4 +67,4 @@ Next: [`lock_graduated_liquidity`](LOCK_GRADUATED_LIQUIDITY.md).
 
 ## Compute units
 
-Likememe sends it with a limit of 600,000.
+LikeMeme sends it with a limit of 600,000.

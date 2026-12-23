@@ -5,7 +5,7 @@ locks **all** of the new pool's LP tokens forever in Raydium Burn & Earn, half f
 creator and half for the platform, then closes the bonding curve. **Anyone may send it**;
 no account signs except the transaction's fee payer.
 
-Likememe's servers send it right after `graduate`.
+LikeMeme's servers send it right after `graduate`.
 
 ## Instruction data (8 bytes)
 
@@ -15,18 +15,18 @@ Likememe's servers send it right after `graduate`.
 
 ## Accounts
 
-"Likememe" is `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like`, "Burn & Earn" is Raydium's
+"LikeMeme" is `Z8bHyKqWvQ92Fzj8x1YobwparvKozeMv5E8nS89Like`, "Burn & Earn" is Raydium's
 locker `LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE`, "Metaplex" is
 `metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s`.
 
 | # | Account | Writable | Address |
 | --- | --- | --- | --- |
-| 0 | global config | | `["config"]` of Likememe |
-| 1 | bonding curve | yes | `["curve", creator, token_index (u64 LE)]` of Likememe |
+| 0 | global config | | `["config"]` of LikeMeme |
+| 1 | bonding curve | yes | `["curve", creator, token_index (u64 LE)]` of LikeMeme |
 | 2 | fee recipient | yes | `8iZuCijvXoRmxvxNJxUuvs6Do9kgbBfmaojrkhjiW2p3` |
 | 3 | creator | | the coin's creator (receives the creator's Fee Key) |
-| 4 | graduator | yes | `["graduator", mint]` of Likememe |
-| 5 | pool | | `["cpmm_pool", mint]` of Likememe |
+| 4 | graduator | yes | `["graduator", mint]` of LikeMeme |
+| 5 | pool | | `["cpmm_pool", mint]` of LikeMeme |
 | 6 | LP mint | | the pool's LP mint |
 | 7 | graduator LP account | yes | SPL Token associated token account of (LP mint, graduator) |
 | 8 | token 0 vault | yes | the pool's |
@@ -34,11 +34,11 @@ locker `LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE`, "Metaplex" is
 | 10 | Burn & Earn program | | `LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE` |
 | 11 | lock authority | | `["lock_cp_authority_seed"]` of Burn & Earn |
 | 12 | locked LP vault | yes | SPL Token associated token account of (LP mint, lock authority) |
-| 13 | creator Fee Key mint | yes | `["fee_key", mint, 0]` of Likememe |
+| 13 | creator Fee Key mint | yes | `["fee_key", mint, 0]` of LikeMeme |
 | 14 | creator Fee Key account | yes | SPL Token associated token account of (creator Fee Key mint, creator) |
 | 15 | creator locked liquidity | yes | `["locked_liquidity", creator Fee Key mint]` of Burn & Earn |
 | 16 | creator Fee Key metadata | yes | `["metadata", Metaplex, creator Fee Key mint]` of Metaplex |
-| 17 | platform Fee Key mint | yes | `["fee_key", mint, 1]` of Likememe |
+| 17 | platform Fee Key mint | yes | `["fee_key", mint, 1]` of LikeMeme |
 | 18 | platform Fee Key account | yes | SPL Token associated token account of (platform Fee Key mint, fee recipient) |
 | 19 | platform locked liquidity | yes | `["locked_liquidity", platform Fee Key mint]` of Burn & Earn |
 | 20 | platform Fee Key metadata | yes | `["metadata", Metaplex, platform Fee Key mint]` of Metaplex |
@@ -63,4 +63,4 @@ locker `LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE`, "Metaplex" is
 
 ## Compute units
 
-Likememe sends it with a limit of 800,000.
+LikeMeme sends it with a limit of 800,000.

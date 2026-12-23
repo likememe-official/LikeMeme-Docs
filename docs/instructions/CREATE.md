@@ -80,7 +80,7 @@ at offset 104 (`u64`, little-endian).
 
 ## The metadata file
 
-`uri` points to a JSON file. Likememe writes:
+`uri` points to a JSON file. LikeMeme writes:
 
 ```json
 {
@@ -102,7 +102,7 @@ right after `create`, so nobody can buy between the two. The first buy follows t
 rules as every buy (at most 1 SOL, 10% now and 90% locked).
 
 Measured on mainnet (LIKEMEME's creation transaction): `create` used **125,690** compute
-units, the whole create + first buy transaction **248,676**. Likememe sets a limit of
+units, the whole create + first buy transaction **248,676**. LikeMeme sets a limit of
 **600,000** for create + buy and **300,000** for a create alone.
 
 ## Code (TypeScript)

@@ -95,13 +95,13 @@ with its own **Fee Key** NFT:
 The holder of a Fee Key collects its fees whenever they like. The liquidity itself never
 moves. See [Collecting the creator's Raydium fees](instructions/COLLECT_CREATOR_FEE.md).
 
-A trade on a graduated coin placed through likememe.fun also pays Likememe 1% of the trade's
+A trade on a graduated coin placed through likememe.fun also pays LikeMeme 1% of the trade's
 SOL to the same fee recipient, on top of Raydium's fee. Trading the pool directly, or through
 an aggregator, does not.
 
 ## Network costs
 
-Not fees of Likememe, but paid by the user:
+Not fees of LikeMeme, but paid by the user:
 
 | | SOL | Comes back? |
 | --- | --- | --- |

@@ -2,11 +2,11 @@
 
 ## Availability
 
-**Where is Likememe not available?**
+**Where is LikeMeme not available?**
 In Algeria, Bangladesh, China, Cuba, Iran, Kuwait, Nepal, North Korea, Turkey (Türkiye) and
 Vietnam, and in the Crimea (with Sevastopol), Donetsk and Luhansk regions of Ukraine. It must
 not be used from there, through the website, the app, or a bot or script that calls the
-program. See [Where Likememe is available](AVAILABILITY.md).
+program. See [Where LikeMeme is available](AVAILABILITY.md).
 
 **Can I use a VPN?**
 Not to get around this restriction. Hiding where you are with a VPN, a proxy or any other
@@ -16,7 +16,7 @@ consequences.
 ## Buying, selling, locks
 
 **I bought tokens but only got 10% of them. Where is the rest?**
-Every buy on a Likememe bonding curve, from any app or bot, sends 10% of the tokens to the
+Every buy on a LikeMeme bonding curve, from any app or bot, sends 10% of the tokens to the
 buyer at once and locks 90% for that same buyer. One seventh of the locked part opens 3 days
 after the buy, then one more each day: all of it after 9 days. Claim it at
 https://likememe.fun/claim with the wallet that bought. See [Locks and claiming](LOCKS_AND_CLAIMS.md).
@@ -38,7 +38,7 @@ Nothing: they keep opening on the same schedule and are claimed the same way.
 
 **Can anyone else claim my locked tokens?**
 No. Only the wallet that bought can sign the claim, and the tokens can only go to that
-wallet. Nobody else can move them, the Likememe team included.
+wallet. Nobody else can move them, the LikeMeme team included.
 
 ## Integrating
 
@@ -69,7 +69,7 @@ and in [idl/](../idl/), as JSON and as a TypeScript type for Anchor clients.
 
 **What compute unit limit should I set?**
 
-| Transaction | Measured on mainnet | Likememe's limit |
+| Transaction | Measured on mainnet | LikeMeme's limit |
 | --- | --- | --- |
 | `buy` | about 140,000 | 400,000 |
 | `sell` | 28,225 | 120,000 |

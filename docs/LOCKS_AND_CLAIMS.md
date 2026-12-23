@@ -1,6 +1,6 @@
 # Locks and claiming
 
-**Bought a Likememe coin with a bot, a script or another app? Your locked tokens are yours,
+**Bought a LikeMeme coin with a bot, a script or another app? Your locked tokens are yours,
 and you can claim them here:**
 
 ### → [likememe.fun/claim](https://likememe.fun/claim) — connect the wallet that bought, then press Claim
@@ -11,7 +11,7 @@ The rest of this page explains the rule and the other ways to claim.
 
 ## The rule
 
-Every buy on a Likememe bonding curve, from any app or bot, is split by the program itself:
+Every buy on a LikeMeme bonding curve, from any app or bot, is split by the program itself:
 
 - **10%** of the tokens go to the buyer's wallet at once;
 - **90%** are locked for the buyer, one lock per buy.
@@ -19,8 +19,8 @@ Every buy on a Likememe bonding curve, from any app or bot, is split by the prog
 Since 17 December 2026 each lock is a **Jupiter Lock escrow** (program
 `LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn`) that the buy itself creates, with the buyer as
 its creator and its only recipient. Nobody can cancel it, shorten it or change who receives
-it, the Likememe team included, and Likememe's program has no power over it once made. Locks
-made before that date are `TokenLock` accounts of the Likememe program; they follow the same
+it, the LikeMeme team included, and LikeMeme's program has no power over it once made. Locks
+made before that date are `TokenLock` accounts of the LikeMeme program; they follow the same
 schedule and are claimed with `claim_unlocked`.
 
 The locked part opens on a schedule fixed when the buy happens (current values from the
@@ -42,7 +42,7 @@ so you can claim every day or once at the end. The last tranche also gets the fe
 units left over by the division.
 
 Only the wallet that bought can claim, and the tokens always go to that wallet. Nobody
-else, the Likememe team included, can claim or move them. The rent of the lock (paid at the
+else, the LikeMeme team included, can claim or move them. The rent of the lock (paid at the
 buy) comes back to the wallet when the lock is closed after its last claim: the Claims page
 does that with the last claim.
 
@@ -56,8 +56,8 @@ on the same schedule and are claimed the same way.
 2. On your first visit, read and accept the risk notice.
 3. Connect **the same wallet that made the buys**:
    - **Phantom** or **Solflare**, or
-   - the Google, X or e-mail account you use on Likememe, if you bought on Likememe.
-4. The page lists every lock that wallet owns, on every Likememe coin. It reads them straight
+   - the Google, X or e-mail account you use on LikeMeme, if you bought on LikeMeme.
+4. The page lists every lock that wallet owns, on every LikeMeme coin. It reads them straight
    from the blockchain, so buys made by bots, scripts, Telegram bots or other apps all show up.
    Each card shows what is claimable now and a countdown to the next unlock.
 5. Press **Claim** and approve in your wallet. The cost is a normal Solana transaction fee.
@@ -72,7 +72,7 @@ https://likememe.fun/claim.
 
 > Import a private key only inside the official Phantom or Solflare app, on your own device.
 > Never paste a private key or a seed phrase into a website, a form, a chat or a DM.
-> likememe.fun never asks for one, and nobody from Likememe will contact you to help you claim.
+> likememe.fun never asks for one, and nobody from LikeMeme will contact you to help you claim.
 
 ## Option 2 — the script in this repository
 
@@ -110,7 +110,7 @@ The escrow's fields (little-endian): `recipient` at 8, `token_mint` at 40, `crea
 `base` at 104, then `cliff_time` (u64) at 144, `frequency` at 152, `cliff_unlock_amount` at
 160, `amount_per_period` at 168, `number_of_period` at 176, `total_claimed_amount` at 184.
 The escrow a buy made has the buyer as `creator`, and its `base` is
-`["jup_lock_base", bonding_curve, buyer, lock_index]` of the Likememe program.
+`["jup_lock_base", bonding_curve, buyer, lock_index]` of the LikeMeme program.
 
 **2. What is claimable:**
 
@@ -163,7 +163,7 @@ PDA as remaining account. 400,000 compute units are plenty.
 ## For bots: choosing `lock_index`
 
 `buy` creates the lock escrow at `["escrow", base]` of Jupiter Lock, where `base` is
-`["jup_lock_base", bonding_curve, buyer, lock_index]` of the Likememe program, so
+`["jup_lock_base", bonding_curve, buyer, lock_index]` of the LikeMeme program, so
 `lock_index` must be a number whose escrow does not exist yet for that wallet on that coin,
 or the buy fails.
 

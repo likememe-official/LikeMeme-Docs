@@ -1,4 +1,4 @@
-// Decode the Likememe program's events from a transaction.
+// Decode the LikeMeme program's events from a transaction.
 //
 //   npm install
 //   node decode-events.mjs <TRANSACTION_SIGNATURE> [--rpc <url>]
@@ -61,7 +61,7 @@ function decode(data) {
   return null;
 }
 
-/** "Program data:" lines written by the Likememe program itself (not by a CPI it made). */
+/** "Program data:" lines written by the LikeMeme program itself (not by a CPI it made). */
 function programDataLines(logs) {
   const stack = [];
   const out = [];

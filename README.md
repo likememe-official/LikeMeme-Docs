@@ -1,6 +1,6 @@
-# Likememe public docs
+# LikeMeme public docs
 
-Reference for the **Likememe** launchpad on Solana: how its coins trade, how to read its
+Reference for the **LikeMeme** launchpad on Solana: how its coins trade, how to read its
 trades, and how buyers claim their locked tokens. It is written for indexers (DEX screeners,
 explorers, analytics), trading bots and wallets.
 
@@ -10,10 +10,10 @@ Website: https://likememe.fun · X: https://x.com/likelamm
 > over time. To claim it, open **https://likememe.fun/claim** and connect the wallet that
 > made the buy. See [Claiming locked tokens](docs/LOCKS_AND_CLAIMS.md).
 
-> **Not available everywhere.** Likememe is not offered in Algeria, Bangladesh, China, Cuba,
+> **Not available everywhere.** LikeMeme is not offered in Algeria, Bangladesh, China, Cuba,
 > Iran, Kuwait, Nepal, North Korea, Turkey and Vietnam, nor in the Crimea, Donetsk and
 > Luhansk regions of Ukraine, including through bots or scripts. Using a VPN to get around
-> this is forbidden. See [Where Likememe is available](docs/AVAILABILITY.md).
+> this is forbidden. See [Where LikeMeme is available](docs/AVAILABILITY.md).
 
 ## Addresses (Solana mainnet)
 
@@ -64,7 +64,7 @@ is in this repository, with the wording of a few error messages tidied:
 | [Events](docs/EVENTS.md) | Event layouts, discriminators, and how to get price and volume from them |
 | [CPI](docs/CPI.md) | Calling `buy`, `sell` and `claim_unlocked` from another program, in Rust |
 | [FAQ](docs/FAQ.md) | Common questions, compute unit limits, priority fees, errors |
-| [Where Likememe is available](docs/AVAILABILITY.md) | Restricted countries and regions, and the no-VPN rule |
+| [Where LikeMeme is available](docs/AVAILABILITY.md) | Restricted countries and regions, and the no-VPN rule |
 
 Instructions, one page each (accounts, data, costs, compute units, code):
 
@@ -103,7 +103,7 @@ sign and send. The key file is read locally and never leaves your machine.
 Report a vulnerability through https://likememe.fun/docs/security
 (also https://likememe.fun/.well-known/security.txt).
 
-Likememe never asks for a private key or a seed phrase. Nobody from the team will
+LikeMeme never asks for a private key or a seed phrase. Nobody from the team will
 contact you to "help you claim".
 
 ## License

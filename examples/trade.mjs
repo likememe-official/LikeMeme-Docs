@@ -1,4 +1,4 @@
-// Quote, buy and sell a Likememe coin on its bonding curve.
+// Quote, buy and sell a LikeMeme coin on its bonding curve.
 //
 //   npm install
 //   node trade.mjs quote <MINT>                                  price, market cap, progress
@@ -234,7 +234,7 @@ if (!mintInfo || !mintInfo.owner.equals(TOKEN_2022_PROGRAM_ID)) throw new Error(
 const curve = curveFromMint(mintInfo.data);
 const [curveInfo, configInfo] = await connection.getMultipleAccountsInfo([curve ?? PROGRAM_ID, pda([Buffer.from('config')])]);
 if (!curve || !curveInfo || !curveInfo.owner.equals(PROGRAM_ID)) {
-  throw new Error('no Likememe bonding curve for this mint (not a Likememe coin, or it has graduated and moved to Raydium)');
+  throw new Error('no LikeMeme bonding curve for this mint (not a LikeMeme coin, or it has graduated and moved to Raydium)');
 }
 const c = decodeCurve(curveInfo.data);
 if (!c.mint.equals(mint)) throw new Error('the bonding curve does not match this mint');

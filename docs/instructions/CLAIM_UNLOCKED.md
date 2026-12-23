@@ -57,7 +57,7 @@ One instruction claims one lock. Several claims fit in one transaction.
 
 ## Compute units
 
-Likememe sets a limit of **400,000** for a claim transaction.
+LikeMeme sets a limit of **400,000** for a claim transaction.
 
 ## Code
 

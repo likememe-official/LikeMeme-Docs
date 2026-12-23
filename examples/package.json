@@ -2,7 +2,7 @@
   "name": "likememe-examples",
   "private": true,
   "type": "module",
-  "description": "Small scripts for the Likememe program: quote, buy and sell, claim your locked tokens, decode events.",
+  "description": "Small scripts for the LikeMeme program: quote, buy and sell, claim your locked tokens, decode events.",
   "scripts": {
     "trade": "node trade.mjs",
     "claim": "node claim-locks.mjs",

@@ -1,4 +1,4 @@
-# Calling Likememe from another program (CPI)
+# Calling LikeMeme from another program (CPI)
 
 `buy`, `sell` and `claim_unlocked` can be called from another Solana program with a
 cross-program invocation. There is no Rust crate to install: the program is plain Anchor, so
@@ -18,7 +18,7 @@ the named accounts, read-only. Without it `buy` and `claim_unlocked` fail with
 ## Rust
 
 Written with `solana-program` 1.18 and checked with `cargo check`. Pass the account infos
-in the program's order, then the Likememe program account.
+in the program's order, then the LikeMeme program account.
 
 ```rust
 use solana_program::{
@@ -56,9 +56,9 @@ fn metas(accounts: &[AccountInfo], writable: &[bool]) -> Vec<AccountMeta> {
         .collect()
 }
 
-/// Buy through Likememe from your program.
+/// Buy through LikeMeme from your program.
 /// `accounts`: the 17 accounts of `buy` in order, the `["params"]` PDA, then the
-/// Likememe program account. `signer_seeds`: the buyer PDA's seeds, or `&[]` when the
+/// LikeMeme program account. `signer_seeds`: the buyer PDA's seeds, or `&[]` when the
 /// buyer signed the transaction itself.
 pub fn likememe_buy<'a>(
     accounts: &[AccountInfo<'a>],
@@ -76,8 +76,8 @@ pub fn likememe_buy<'a>(
     invoke_signed(&ix, accounts, signer_seeds)
 }
 
-/// Sell through Likememe from your program.
-/// `accounts`: the 11 accounts of `sell` in order, then the Likememe program account.
+/// Sell through LikeMeme from your program.
+/// `accounts`: the 11 accounts of `sell` in order, then the LikeMeme program account.
 pub fn likememe_sell<'a>(
     accounts: &[AccountInfo<'a>],
     token_amount: u64,
@@ -120,8 +120,8 @@ or load [idl/like_token_platform.json](../idl/like_token_platform.json) into its
   `AlreadyGraduated` (6007); trade the Raydium pool instead ([Graduation](GRADUATION.md)).
 - **Nesting depth.** Solana allows a stack height of 5. `buy` calls Jupiter Lock, which calls
   Token-2022 and logs its event through itself, and the Associated Token program, which calls
-  Token-2022 and System: two levels below Likememe. Keep Likememe at height 3 or less.
+  Token-2022 and System: two levels below LikeMeme. Keep LikeMeme at height 3 or less.
 - **Compute units.** A buy uses about 140,000 compute units and a sell about 28,000
   (measured on mainnet), on top of your own program's.
-- **Events.** `BuyEvent` and `SellEvent` are still logged by the Likememe program inside
+- **Events.** `BuyEvent` and `SellEvent` are still logged by the LikeMeme program inside
   your transaction ([Events](EVENTS.md)).
