@@ -73,17 +73,17 @@ Then `virtual_sol_reserves` and `real_sol_reserves` shrink by `sol_out`, and
 
 ### Example: the first buy of LIKEMEME
 
-The creator bought for 0.1 SOL in the coin's creation transaction:
+The creator bought for 0.08 SOL in the coin's creation transaction:
 
 ```
-fee          = 100000000 × 150 / 10000      = 1500000 lamports (0.0015 SOL)
-sol_to_curve = 100000000 − 1500000          = 98500000
-tokens_out   = 1073000000000000 − (30000000000 × 1073000000000000) / 30098500000
-             = 3511487283420                (3,511,487.28 tokens: 351,148.73 now, 3,160,338.56 locked)
+fee          = 80000000 × 150 / 10000       = 1200000 lamports (0.0012 SOL)
+sol_to_curve = 80000000 − 1200000           = 78800000
+tokens_out   = 1073000000000000 − (30000000000 × 1073000000000000) / 30078800000
+             = 2811029695334                (2,811,029.70 tokens: 281,102.97 now, 2,529,926.73 locked)
 ```
 
-The curve then held `virtual_sol_reserves = 30098500000` and
-`virtual_token_reserves = 1069488512716580`.
+The curve then held `virtual_sol_reserves = 30078800000` and
+`virtual_token_reserves = 1070188970304666`.
 
 ## Fees
 

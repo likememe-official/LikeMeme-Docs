@@ -1716,12 +1716,12 @@ export type LikeTokenPlatform = {
     {
       "code": 6019,
       "name": "InvalidTokenIndex",
-      "msg": "Invalid token index — dwe matche total_tokens_created"
+      "msg": "Invalid token index — must match total_tokens_created"
     },
     {
       "code": 6020,
       "name": "MigrationDeadlineNotReached",
-      "msg": "Migration deadline not reached — tann 48h apre graduation"
+      "msg": "Migration deadline not reached — wait 48h after graduation"
     },
     {
       "code": 6021,
@@ -1751,7 +1751,7 @@ export type LikeTokenPlatform = {
     {
       "code": 6026,
       "name": "MissingPlatformParams",
-      "msg": "Platform params account [b\\params\\] missing or invalid"
+      "msg": "Platform params account [params] missing or invalid"
     },
     {
       "code": 6027,
@@ -1776,7 +1776,7 @@ export type LikeTokenPlatform = {
     {
       "code": 6031,
       "name": "InvalidDexVault",
-      "msg": "dex_vault is not the PDA [b\\dex_vault\\, mint]"
+      "msg": "dex_vault is not the PDA [dex_vault, mint]"
     },
     {
       "code": 6032,
@@ -3529,12 +3529,12 @@ export const IDL: LikeTokenPlatform = {
     {
       "code": 6019,
       "name": "InvalidTokenIndex",
-      "msg": "Invalid token index — dwe matche total_tokens_created"
+      "msg": "Invalid token index — must match total_tokens_created"
     },
     {
       "code": 6020,
       "name": "MigrationDeadlineNotReached",
-      "msg": "Migration deadline not reached — tann 48h apre graduation"
+      "msg": "Migration deadline not reached — wait 48h after graduation"
     },
     {
       "code": 6021,
@@ -3564,7 +3564,7 @@ export const IDL: LikeTokenPlatform = {
     {
       "code": 6026,
       "name": "MissingPlatformParams",
-      "msg": "Platform params account [b\\params\\] missing or invalid"
+      "msg": "Platform params account [params] missing or invalid"
     },
     {
       "code": 6027,
@@ -3589,7 +3589,7 @@ export const IDL: LikeTokenPlatform = {
     {
       "code": 6031,
       "name": "InvalidDexVault",
-      "msg": "dex_vault is not the PDA [b\\dex_vault\\, mint]"
+      "msg": "dex_vault is not the PDA [dex_vault, mint]"
     },
     {
       "code": 6032,

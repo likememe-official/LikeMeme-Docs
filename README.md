@@ -27,7 +27,8 @@ Website: https://likememe.fun · X: https://x.com/likelamm
 | Graduation venue | Raydium CPMM `CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C` |
 
 The program's IDL is published on chain (Solana Explorer shows it under "Program IDL") and
-is in this repository: [idl/like_token_platform.json](idl/like_token_platform.json).
+is in this repository, with the wording of a few error messages tidied:
+[idl/like_token_platform.json](idl/like_token_platform.json).
 
 ## In short
 

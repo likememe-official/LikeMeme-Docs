@@ -49,9 +49,9 @@ All three must match the lock (`Unauthorized`, 6021).
    Every open part not claimed yet is added up and marked claimed. Nothing new: `NothingToClaim` (6010).
 3. Moves that amount from the trading vault to the owner token account and emits
    [`ClaimEvent`](../EVENTS.md).
-4. When the lock is fully claimed: closes it (0.00179324 SOL rent back to the owner), takes 1
+4. When the lock is fully claimed: closes it (the rent paid at the buy goes back to the owner), takes 1
    off the global lock counter and the lock counter, and closes the lock counter when it
-   reaches 0 (0.00106172 SOL back to the owner).
+   reaches 0 (its rent also goes back to the owner).
 
 One instruction claims one lock. Several claims fit in one transaction.
 

@@ -43,9 +43,9 @@ carries mint, creator and token index together.
 
 ## State
 
-The examples are real mainnet accounts, read on 4 December 2026, from the coin LIKEMEME
-(mint `GRBBoFyUPjyKm5u8gNDTuL6EeBYtvSXF64KZZAKWseLk`, created by
-`A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8` with a first buy of 0.1 SOL).
+The examples are real mainnet accounts, read on 22 December 2026, from the coin LIKEMEME
+(mint `ARZvSZxqA4tAwojF3bWJRxSzBAVqU4W2AQ3Zuz358MLK`, created by
+`A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8` with a first buy of 0.08 SOL).
 
 ### PlatformParams
 
@@ -77,7 +77,7 @@ applies to new buys and never moves the dates of an existing lock.
 ```json
 {
   "fee_recipient": "8iZuCijvXoRmxvxNJxUuvs6Do9kgbBfmaojrkhjiW2p3",
-  "total_tokens_created": 1,
+  "total_tokens_created": 2,
   "paused": false
 }
 ```
@@ -94,27 +94,27 @@ The other fields of this account are administrative.
 ### BondingCurve
 
 One per coin. The three strings are length-prefixed (`u32` + UTF-8), so the fields after
-them have no fixed offset. LIKEMEME's, `HMt6JcczNNwFyXQMkF5zyX5xkaGYUqCMSGgD7sdHwdaZ`, after its
-first buy:
+them have no fixed offset. LIKEMEME's, `BokJHaRecA7FQGYHJ7nXXsrbx748VRLTSCuZrrpbJCn9`, after its
+first two buys:
 
 ```json
 {
-  "mint": "GRBBoFyUPjyKm5u8gNDTuL6EeBYtvSXF64KZZAKWseLk",
+  "mint": "ARZvSZxqA4tAwojF3bWJRxSzBAVqU4W2AQ3Zuz358MLK",
   "creator": "A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8",
-  "token_index": 0,
+  "token_index": 1,
   "name": "LikeMeme",
   "symbol": "LIKEMEME",
-  "uri": "https://gateway.pinata.cloud/ipfs/QmfF6PcE1RC2n7EBwzPKvV9QGSGcDRivfFS4mhdgEZ5gMm",
-  "virtual_token_reserves": 1069488512716580,
-  "virtual_sol_reserves": 30098500000,
-  "real_token_reserves": 789588512716580,
-  "real_sol_reserves": 98500000,
+  "uri": "https://gateway.pinata.cloud/ipfs/QmQKZt21Z5tHvf8Aqn1zW5F3tj38twFUYZfRMoSW8MAmVm",
+  "virtual_token_reserves": 1067392630713318,
+  "virtual_sol_reserves": 30157600000,
+  "real_token_reserves": 787492630713318,
+  "real_sol_reserves": 157600000,
   "total_supply": 1000000000000000,
   "complete": false,
   "migrated": false,
-  "created_at": 1796371490,
-  "last_trade_timestamp": 1796371490,
-  "bump": 254
+  "created_at": 1797908024,
+  "last_trade_timestamp": 1797917772,
+  "bump": 255
 }
 ```
 
@@ -128,19 +128,19 @@ first buy:
 - `created_at`, `last_trade_timestamp`: unix seconds (`last_trade_timestamp` is 0 until the
   first trade).
 
-Here the price is `0.0300985 / 1069488512.71658` ≈ **2.8143 × 10⁻⁸ SOL**, a market cap of about
-**28.14 SOL**, and the progress to graduation is `0.0985 / 85` ≈ 0.12%.
+Here the price is `30.1576 / 1067392630.713318` ≈ **2.8254 × 10⁻⁸ SOL**, a market cap of about
+**28.25 SOL**, and the progress to graduation is `0.1576 / 85` ≈ 0.19%.
 
 ### TokenLock
 
 One per buy made before 17 December 2026 (later buys lock in Jupiter Lock escrows), 225 bytes,
-rent paid by the buyer and given back when the lock is fully claimed. The lock of LIKEMEME's first buy,
-`Fn5GK9GmEJBBwCD6xe2wmXXTiopfSsLNuY4JQDuxva63`:
+rent paid by the buyer and given back when the lock is fully claimed. A lock of
+3,160,338.56 tokens, bought on 4 December 2026, before any claim:
 
 ```json
 {
-  "owner": "A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8",
-  "mint": "GRBBoFyUPjyKm5u8gNDTuL6EeBYtvSXF64KZZAKWseLk",
+  "owner": "<the buyer>",
+  "mint": "<the coin>",
   "lock_index": 0,
   "total_locked": 3160338555078,
   "total_claimed": 0,
@@ -148,7 +148,7 @@ rent paid by the buyer and given back when the lock is fully claimed. The lock o
   "unlock_schedule": [451476936439, 451476936439, 451476936439, 451476936439, 451476936439, 451476936439, 451476936444],
   "claimed_per_tranche": [false, false, false, false, false, false, false],
   "bump": 253,
-  "curve_creator": "A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8",
+  "curve_creator": "<the coin's creator>",
   "curve_token_index": 0,
   "curve_bump": 254,
   "lock_duration_seconds": 259200,
@@ -182,13 +182,15 @@ offset 8 on the wallet (and at offset 40 on a mint, for one coin only).
 
 ### LockCounter and GlobalLockCounter
 
-| Account | Fields | Size | Example (LIKEMEME) |
-| --- | --- | --- | --- |
-| LockCounter `["lock_counter", curve, owner]` | `owner: Pubkey, mint: Pubkey, count: u64, bump: u8` | 81 bytes, rent 0.00106172 SOL | `3JfK8SJgD62efHcKq7jNSAkfzjpWniAHnHCaTKk3itj2`: count 1 |
-| GlobalLockCounter `["global_locks", curve]` | `bonding_curve: Pubkey, total_active: u64, bump: u8` | 49 bytes | `3JTgA9tzJFunFbDC7Dn4KET4nz1EwFSp2xq7g32PPsb6`: total_active 1 |
+| Account | Fields | Size |
+| --- | --- | --- |
+| LockCounter `["lock_counter", curve, owner]` | `owner: Pubkey, mint: Pubkey, count: u64, bump: u8` | 81 bytes |
+| GlobalLockCounter `["global_locks", curve]` | `bonding_curve: Pubkey, total_active: u64, bump: u8` | 49 bytes |
 
-`count` is the number of open locks a wallet has on a coin (at most 100). The lock counter
-is created by the wallet's first buy, paid by the buyer, and closed (rent back to the
+Both only count `TokenLock`s: buys made since 17 December 2026 do not change them.
+`total_active` is the number of `TokenLock`s of the coin not fully claimed yet. `count` is
+the number of open ones a wallet has on the coin (at most 100). The lock counter
+was created by the wallet's first buy, paid by the buyer, and is closed (rent back to the
 owner) when its last lock is fully claimed.
 
 ### The coin's mint
@@ -203,7 +205,7 @@ authority `null`. Its extensions:
 {
   "name": "LikeMeme",
   "symbol": "LIKEMEME",
-  "uri": "https://gateway.pinata.cloud/ipfs/QmfF6PcE1RC2n7EBwzPKvV9QGSGcDRivfFS4mhdgEZ5gMm",
+  "uri": "https://gateway.pinata.cloud/ipfs/QmQKZt21Z5tHvf8Aqn1zW5F3tj38twFUYZfRMoSW8MAmVm",
   "additionalMetadata": [
     ["createdOn", "https://likememe.fun"],
     ["twitter", "https://x.com/likelamm"],

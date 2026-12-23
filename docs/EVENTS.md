@@ -167,24 +167,24 @@ the original buy. Claims of later locks happen in Jupiter Lock, which logs its o
 ## Example
 
 The creation of LIKEMEME, transaction
-`WrJjj6xisHSR9DXDZbyFhftPZcymN9gwwKSntTmRKgN4DJ7AfJsNacuhuHgbZFmFAeP423XPCtsNNr1F9i8BG2Q`,
+`2J5LZSj3f1VppC3NLsCnp3enmR7FwqcKwysrXMLExoszujVHMGg6rQWRSXS6Qp9s91EKLBrruNryMJsht5KjUUtS`,
 holds two events. Decoded:
 
 ```json
 {
   "event": "TokenCreated",
-  "mint": "GRBBoFyUPjyKm5u8gNDTuL6EeBYtvSXF64KZZAKWseLk",
+  "mint": "ARZvSZxqA4tAwojF3bWJRxSzBAVqU4W2AQ3Zuz358MLK",
   "creator": "A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8",
-  "token_index": 0,
+  "token_index": 1,
   "name": "LikeMeme",
   "symbol": "LIKEMEME",
-  "uri": "https://gateway.pinata.cloud/ipfs/QmfF6PcE1RC2n7EBwzPKvV9QGSGcDRivfFS4mhdgEZ5gMm",
+  "uri": "https://gateway.pinata.cloud/ipfs/QmQKZt21Z5tHvf8Aqn1zW5F3tj38twFUYZfRMoSW8MAmVm",
   "twitter": "https://x.com/likelamm",
   "telegram": null,
   "website": "https://likememe.fun",
   "virtual_token": 1073000000000000,
   "virtual_sol": 30000000000,
-  "timestamp": 1796371490
+  "timestamp": 1797908024
 }
 ```
 
@@ -192,15 +192,15 @@ holds two events. Decoded:
 {
   "event": "BuyEvent",
   "buyer": "A9tT9Ly69avGfkDwo9MmjqHn7W6kddRC2g2FTe8pEpt8",
-  "mint": "GRBBoFyUPjyKm5u8gNDTuL6EeBYtvSXF64KZZAKWseLk",
-  "sol_amount": 100000000,
-  "tokens_received": 3511487283420,
-  "immediate_tokens": 351148728342,
-  "locked_tokens": 3160338555078,
-  "fee": 1500000,
-  "timestamp": 1796371490
+  "mint": "ARZvSZxqA4tAwojF3bWJRxSzBAVqU4W2AQ3Zuz358MLK",
+  "sol_amount": 80000000,
+  "tokens_received": 2811029695334,
+  "immediate_tokens": 281102969533,
+  "locked_tokens": 2529926725801,
+  "fee": 1200000,
+  "timestamp": 1797908024
 }
 ```
 
-The buy: 0.1 SOL charged, of which 0.0015 SOL fee; 3,511,487.28 tokens bought at an average
-of `0.0985 / 3511487.28342` ≈ 2.805 × 10⁻⁸ SOL per token.
+The buy: 0.08 SOL charged, of which 0.0012 SOL fee; 2,811,029.70 tokens bought at an average
+of `0.0788 / 2811029.695334` ≈ 2.803 × 10⁻⁸ SOL per token.

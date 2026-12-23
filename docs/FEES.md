@@ -55,7 +55,7 @@ recorded on the coin's bonding curve, and `buy` and `sell` refuse any other acco
 (`InvalidCreator`, 6025).
 
 One exception: if the creator's wallet would still hold less than Solana's rent-exempt
-minimum after receiving its part (0.00089088 SOL for a plain wallet), that part goes to the
+minimum after receiving its part (0.0003296 SOL for a plain wallet on 22 December 2026), that part goes to the
 platform instead.
 
 `BuyEvent.fee` and `SellEvent.fee` give the whole fee (platform + creator).
@@ -63,7 +63,7 @@ platform instead.
 ## Creation
 
 `create` charges **0.08 SOL** to the creator for the platform, plus the rent of the accounts
-it creates (about 0.011 SOL, see [`create`](instructions/CREATE.md#what-it-costs-the-creator)).
+it creates (about 0.005 SOL, see [`create`](instructions/CREATE.md#what-it-costs-the-creator)).
 
 ## Graduation
 

@@ -73,8 +73,8 @@ and in [idl/](../idl/), as JSON and as a TypeScript type for Anchor clients.
 | --- | --- | --- |
 | `buy` | about 140,000 | 400,000 |
 | `sell` | 28,225 | 120,000 |
-| `create` alone | 136,648 | 300,000 |
-| `create` + first `buy` | 211,397 | 400,000 |
+| `create` alone | 125,690 | 300,000 |
+| `create` + first `buy` | 248,676 | 600,000 |
 | `claim_unlocked` | | 400,000 |
 | `graduate` | | 600,000 |
 | `lock_graduated_liquidity` | | 800,000 |

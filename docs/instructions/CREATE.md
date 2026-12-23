@@ -41,15 +41,17 @@ characters.
 
 ## What it costs the creator
 
+Rent at the rate of 22 December 2026 (`getMinimumBalanceForRentExemption`):
+
 | | SOL | Comes back? |
 | --- | --- | --- |
 | Creation fee, to the fee recipient | 0.08 | no |
-| Bonding curve account, 393 bytes | 0.00362616 | no |
-| Mint with its metadata (523 bytes for LIKEMEME; grows with the name, URI and links) | about 0.0033 | no |
-| Trading vault, 170 bytes | 0.00151384 | no |
-| Reserve vault, 165 bytes | 0.00148844 | no |
-| Global lock counter, 49 bytes | 0.00089916 | no |
-| **Total** (LIKEMEME) | **0.090855** | plus the network fee |
+| Bonding curve account, 393 bytes | 0.00134158 | no |
+| Mint with its metadata (523 bytes for LIKEMEME; grows with the name, URI and links) | 0.00168663 | no |
+| Trading vault, 170 bytes | 0.00076735 | no |
+| Reserve vault, 165 bytes | 0.00075448 | no |
+| Global lock counter, 49 bytes | 0.00045578 | no |
+| **Total** (LIKEMEME) | **0.085006** | plus the network fee |
 
 ## What it does
 
@@ -99,9 +101,9 @@ The creator's first buy is a normal [`buy`](BUY.md) placed in the **same transac
 right after `create`, so nobody can buy between the two. The first buy follows the same
 rules as every buy (at most 1 SOL, 10% now and 90% locked).
 
-Measured on mainnet (LIKEMEME's creation transaction): `create` used **136,648** compute
-units, the whole create + first buy transaction **211,397**. Likememe sets a limit of
-**400,000** for create + buy and **300,000** for a create alone.
+Measured on mainnet (LIKEMEME's creation transaction): `create` used **125,690** compute
+units, the whole create + first buy transaction **248,676**. Likememe sets a limit of
+**600,000** for create + buy and **300,000** for a create alone.
 
 ## Code (TypeScript)
 
